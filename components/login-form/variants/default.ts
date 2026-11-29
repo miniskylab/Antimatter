@@ -57,7 +57,8 @@ const LoginForm__Subtitle: TextStyle = function (textProps)
         marginTop: 10,
         marginBottom: 5,
         fontSize: 16,
-        color: Color.Gray
+        color: Color.Gray,
+        textAlign: "justify"
     };
 };
 

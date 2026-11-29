@@ -27,7 +27,7 @@ export const Playground: Story = {
         style: Sb.getVariantName(Variant, Variant.Default),
         logo: DefaultIconSet.MiniSkyLab,
         title: "Consent Required",
-        subtitle: "Your data will be collected, processed, or shared.",
+        subtitle: "Review the required disclosures below and confirm your agreement to proceed.",
         acceptButton: {label: "Authorize"},
         denyButton: {label: "Cancel"},
         onAccept: () => { alert("Permissions Granted!"); },
