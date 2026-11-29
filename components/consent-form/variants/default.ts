@@ -52,8 +52,9 @@ const ConsentForm__Subtitle: TextStyle = function (textProps)
 {
     return {
         ...TextVariant.Default(textProps),
-        height: 20,
-        marginVertical: 5,
+        lineHeight: 20,
+        marginTop: 10,
+        marginBottom: 5,
         fontSize: 16,
         color: Color.Gray
     };

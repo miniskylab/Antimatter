@@ -25,9 +25,9 @@ export const Playground: Story = {
     },
     args: {
         style: Sb.getVariantName(Variant, Variant.Default),
-        logo: DefaultIconSet.LockInsideShield,
-        title: "MiniSkyLab Gatekeeper",
-        subtitle: "Enter your credentials below",
+        logo: DefaultIconSet.MiniSkyLab,
+        title: "Consent Required",
+        subtitle: "Your data will be collected, processed, or shared.",
         acceptButton: {label: "Authorize"},
         denyButton: {label: "Cancel"},
         onAccept: () => { alert("Permissions Granted!"); },
