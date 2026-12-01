@@ -7,9 +7,16 @@ import {ConsentFormProps} from "./props";
 
 export type ConsentFormStyle = (consentFormProps: WithoutStyle<ConsentFormProps>) => {
     Root: ViewStyle;
-    Logo: IconStyle;
-    Title: TextStyle;
-    Subtitle: TextStyle;
+    FormLogo: IconStyle;
+    FormTitle: TextStyle;
+    FormSubtitle: TextStyle;
+    PermissionRequestList: ViewStyle;
+    PermissionRequestListTitle: TextStyle;
+    PermissionRequestItem: ViewStyle;
+    PermissionRequestIcon: IconStyle;
+    PermissionRequestTitleContainer: ViewStyle;
+    PermissionRequestTitle: TextStyle;
+    PermissionRequestDescription: TextStyle;
     AcceptButton: ButtonStyle;
     DenyButton: ButtonStyle;
 };

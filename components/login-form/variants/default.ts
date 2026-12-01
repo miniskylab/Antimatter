@@ -53,7 +53,7 @@ const LoginForm__Subtitle: TextStyle = function (textProps)
 {
     return {
         ...TextVariant.Default(textProps),
-        lineHeight: 20,
+        lineHeight: 22,
         marginTop: 10,
         marginBottom: 5,
         fontSize: 16,

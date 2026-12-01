@@ -19,7 +19,7 @@ import {type DataTableStyle} from "./style";
 export class DataTableProps extends ComponentProps<DataTableStyle>
 {
     /**
-     * Specify the text that provides a succinct description of the content of the data table.
+     * Specify the text that succinctly describes the content of the data table.
      */
     @IsString()
     @IsDefined()

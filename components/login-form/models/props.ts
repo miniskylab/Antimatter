@@ -21,7 +21,7 @@ export class LoginFormProps extends ComponentProps<LoginFormStyle>
 
 
     /**
-     * Specify the text that provides a succinct description of the login form.
+     * Specify the text that succinctly describes the login form.
      */
     @IsNotEmpty()
     @IsString()

@@ -3,6 +3,7 @@ import {ComponentName, ComponentProps, IsDefined, IsEnum, IsNotEmpty, IsString} 
 import {DefaultIconSet} from "@miniskylab/antimatter-typography";
 import {Type} from "class-transformer";
 import {ValidateNested} from "class-validator";
+import {PermissionRequest} from "../classes";
 import type {ConsentButton} from "../types";
 import {type ConsentFormStyle} from "./style";
 
@@ -16,16 +17,16 @@ export class ConsentFormProps extends ComponentProps<ConsentFormStyle>
      */
     @IsEnum(DefaultIconSet)
     @IsDefined()
-    readonly logo: DefaultIconSet;
+    readonly formLogo: DefaultIconSet;
 
 
     /**
-     * Specify the text that provides a succinct description of the consent form.
+     * Specify the text that succinctly describes the consent form.
      */
     @IsNotEmpty()
     @IsString()
     @IsDefined()
-    readonly title: string;
+    readonly formTitle: string;
 
 
     /**
@@ -34,7 +35,25 @@ export class ConsentFormProps extends ComponentProps<ConsentFormStyle>
     @IsNotEmpty()
     @IsString()
     @IsDefined()
-    readonly subtitle: string;
+    readonly formSubtitle: string;
+
+
+    /**
+     * Specify the text that succinctly describes the permission request list.
+     */
+    @IsNotEmpty()
+    @IsString()
+    @IsDefined()
+    readonly permissionRequestListTitle: string;
+
+
+    /**
+     * Specify all permission requests.
+     */
+    @IsDefined()
+    @ValidateNested({each: true})
+    @Type(() => PermissionRequest)
+    readonly permissionRequests: PermissionRequest[];
 
 
     /**

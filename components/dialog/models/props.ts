@@ -7,7 +7,7 @@ import {type DialogStyle} from "./style";
 export class DialogProps extends ComponentProps<DialogStyle>
 {
     /**
-     * Specify the text that provides a succinct description of the dialog.
+     * Specify the text that succinctly describes the dialog.
      */
     @IsString()
     @IsOptional()

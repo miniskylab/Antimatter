@@ -20,7 +20,7 @@ import {type MusicPlayerStyle} from "./style";
 export class MusicPlayerProps extends ComponentProps<MusicPlayerStyle>
 {
     /**
-     * Specify the text that provides a succinct description of the music player before any audio has been played.
+     * Specify the text that succinctly describes the music player before any audio has been played.
      */
     @IsNotEmpty()
     @IsString()
