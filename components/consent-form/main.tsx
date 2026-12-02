@@ -17,7 +17,7 @@ export function ConsentForm({
     formTitle,
     formSubtitle,
     permissionRequestListTitle,
-    permissionRequests,
+    permissionRequests = [],
     acceptButton,
     denyButton,
     onAccept,
