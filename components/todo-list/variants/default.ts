@@ -369,6 +369,11 @@ const TodoList__Reminder__Icon: IconStyle = function (iconProps)
 
     const isCompleted = reminderContext.props.status === Reminder.Status.Completed;
     const isSuspended = reminderContext.props.status === Reminder.Status.Suspended;
+    const isHighlighted = Object.values(reminderContext.props.tags ?? {})
+        .some(
+            tag => tag.status === Reminder.TagStatus.Selected &&
+                   tag.metadata?.has(Reminder.TagMetadata.HighlightTarget)
+        );
 
     return {
         ...IconVariant.Default(iconProps),
@@ -388,7 +393,9 @@ const TodoList__Reminder__Icon: IconStyle = function (iconProps)
                             ? Color.Gold
                             : reminderContext.extra.isDueTomorrow
                                 ? Color.White
-                                : Color.Neutral
+                                : isHighlighted
+                                    ? Color.Blue
+                                    : Color.Neutral
     };
 };
 
@@ -429,6 +436,8 @@ const TodoList__Reminder__NameInputField__TextBox: TextInputStyle = function (te
     const reminderContext = Reminder.ContextHook.useReminderContext();
     const inputFieldContext = InputFieldContextHook.useInputFieldContext();
 
+    const isCompleted = reminderContext.props.status === Reminder.Status.Completed;
+    const isSuspended = reminderContext.props.status === Reminder.Status.Suspended;
     const isHighlighted = Object.values(reminderContext.props.tags ?? {})
         .some(
             tag => tag.status === Reminder.TagStatus.Selected &&
@@ -445,8 +454,22 @@ const TodoList__Reminder__NameInputField__TextBox: TextInputStyle = function (te
         paddingRight: 0,
         fontSize: 18,
         fontWeight: "bold",
-        color: isHighlighted ? Color.Pink : Color.Neutral,
-        animations: undefined
+        animations: undefined,
+        color: isSuspended
+            ? Color.Neutral
+            : isCompleted
+                ? Color.Green
+                : reminderContext.extra.isPrioritized
+                    ? Color.Red
+                    : reminderContext.extra.isOverdue
+                        ? Color.Pink
+                        : reminderContext.extra.isDue
+                            ? Color.Gold
+                            : reminderContext.extra.isDueTomorrow
+                                ? Color.White
+                                : isHighlighted
+                                    ? Color.Blue
+                                    : Color.Neutral
     };
 };
 
@@ -482,6 +505,8 @@ const TodoList__Reminder__NameText: TextStyle = function (textProps)
 {
     const reminderContext = Reminder.ContextHook.useReminderContext();
 
+    const isCompleted = reminderContext.props.status === Reminder.Status.Completed;
+    const isSuspended = reminderContext.props.status === Reminder.Status.Suspended;
     const isHighlighted = Object.values(reminderContext.props.tags ?? {})
         .some(
             tag => tag.status === Reminder.TagStatus.Selected &&
@@ -496,7 +521,21 @@ const TodoList__Reminder__NameText: TextStyle = function (textProps)
         marginTop: -1,
         fontSize: 18,
         fontWeight: "bold",
-        color: isHighlighted ? Color.Pink : Color.Neutral
+        color: isSuspended
+            ? Color.Neutral
+            : isCompleted
+                ? Color.Green
+                : reminderContext.extra.isPrioritized
+                    ? Color.Red
+                    : reminderContext.extra.isOverdue
+                        ? Color.Pink
+                        : reminderContext.extra.isDue
+                            ? Color.Gold
+                            : reminderContext.extra.isDueTomorrow
+                                ? Color.White
+                                : isHighlighted
+                                    ? Color.Blue
+                                    : Color.Neutral
     };
 };
 
@@ -550,6 +589,12 @@ const TodoList__Reminder__DueDurationIcon: IconStyle = function (iconProps)
 {
     const reminderContext = Reminder.ContextHook.useReminderContext();
 
+    const isHighlighted = Object.values(reminderContext.props.tags ?? {})
+        .some(
+            tag => tag.status === Reminder.TagStatus.Selected &&
+                   tag.metadata?.has(Reminder.TagMetadata.HighlightTarget)
+        );
+
     return {
         ...TodoList__Reminder__DueDateIcon(iconProps),
         fontSize: 15,
@@ -559,13 +604,21 @@ const TodoList__Reminder__DueDurationIcon: IconStyle = function (iconProps)
                 ? Color.Gold
                 : reminderContext.extra.isDueTomorrow
                     ? Color.White
-                    : Color.Neutral
+                    : isHighlighted
+                        ? Color.Blue
+                        : Color.Neutral
     };
 };
 
 const TodoList__Reminder__DueDuration: TextStyle = function (textProps)
 {
     const reminderContext = Reminder.ContextHook.useReminderContext();
+
+    const isHighlighted = Object.values(reminderContext.props.tags ?? {})
+        .some(
+            tag => tag.status === Reminder.TagStatus.Selected &&
+                   tag.metadata?.has(Reminder.TagMetadata.HighlightTarget)
+        );
 
     return {
         ...TodoList__Reminder__DueDate(textProps),
@@ -575,7 +628,9 @@ const TodoList__Reminder__DueDuration: TextStyle = function (textProps)
                 ? Color.Gold
                 : reminderContext.extra.isDueTomorrow
                     ? Color.White
-                    : Color.Neutral
+                    : isHighlighted
+                        ? Color.Blue
+                        : Color.Neutral
     };
 };
 
@@ -651,11 +706,11 @@ const TodoList__Reminder__TagSelector__MenuItem__Root: PressableStyle = function
         marginBottom: 0,
         borderWidth: 1,
         borderStyle: "solid",
-        borderColor: isHighlighted ? Color.Pink : Color.Neutral,
+        borderColor: isHighlighted ? Color.Blue : Color.Neutral,
         backgroundColor: menuItem?.status === MenuItemStatus.Selected || pressableState.pressed
-            ? isHighlighted ? Color.Pink : Color.Neutral
+            ? isHighlighted ? Color.Blue : Color.Neutral
             : pressableState.hovered
-                ? isHighlighted ? Color.Pink__a10 : Color.Neutral__a10
+                ? isHighlighted ? Color.Blue__a10 : Color.Neutral__a10
                 : Color.Transparent
     };
 };
@@ -683,7 +738,7 @@ const TodoList__Reminder__TagSelector__MenuItem__Label: TextStyle = function (te
             : pressableContext.state.hovered
                 ? Color.White
                 : isHighlighted
-                    ? Color.Pink
+                    ? Color.Blue
                     : Color.Neutral
     };
 };
@@ -757,10 +812,10 @@ const TodoList__Reminder__Tag: TextStyle = function (textProps)
         marginRight: 5,
         borderWidth: 1,
         borderStyle: "solid",
-        borderColor: isHighlighted ? Color.Pink : Color.Neutral,
+        borderColor: isHighlighted ? Color.Blue : Color.Neutral,
         fontSize: 12,
         color: Color.Background,
-        backgroundColor: isHighlighted ? Color.Pink : Color.Neutral
+        backgroundColor: isHighlighted ? Color.Blue : Color.Neutral
     };
 };
 
