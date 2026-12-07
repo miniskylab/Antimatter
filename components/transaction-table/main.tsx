@@ -149,7 +149,7 @@ export const TransactionTable = forwardRef(function TransactionTable(
             <View style={computedStyle.Root}>
                 {renderDateSelectorAndSummary()}
                 <DataList
-                    style={computedStyle.TransactionList}
+                    style={computedStyle.DataList}
                     displayPanel={displayPanel}
                     button1={button1}
                     button2={button2}

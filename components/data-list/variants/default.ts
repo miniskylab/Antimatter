@@ -248,8 +248,8 @@ const DataList__TopHr: ViewStyle = function (viewProps)
         top: 58,
         width: "100%",
         height: 2,
-        zIndex: Layer.Lower,
-        backgroundColor: Color.Neutral
+        zIndex: Layer.Higher,
+        backgroundColor: Color.Background
     };
 };
 

@@ -4,7 +4,7 @@ import {Color} from "@miniskylab/antimatter-color-scheme";
 import {DataListAnimationHook, DataListContextHook, type DataListStyle, DataListVariant} from "@miniskylab/antimatter-data-list";
 import {DatePickerContextHook, type DatePickerStyle, DatePickerVariant} from "@miniskylab/antimatter-date-picker";
 import {DropdownMenuContextHook, type DropdownMenuStyle, DropdownMenuVariant, MenuItemStatus} from "@miniskylab/antimatter-dropdown-menu";
-import {CursorType, Layer, useResponsiveStyle} from "@miniskylab/antimatter-framework";
+import {CursorType, Layer, useEnvironment, useResponsiveStyle} from "@miniskylab/antimatter-framework";
 import {type IconStyle, IconVariant} from "@miniskylab/antimatter-icon";
 import {InputFieldContextHook, type InputFieldStyle, InputFieldVariant} from "@miniskylab/antimatter-input-field";
 import {ProgressStripesContextHook, type ProgressStripesStyle, ProgressStripesVariant} from "@miniskylab/antimatter-motion-graphics";
@@ -513,7 +513,7 @@ const TransactionTable__Summary: Summary.Style = function ()
     };
 };
 
-const TransactionTable__TransactionList__Root: ViewStyle = function (viewProps)
+const TransactionTable__DataList__Root: ViewStyle = function (viewProps)
 {
     const dataListContext = DataListContextHook.useDataListContext();
 
@@ -529,7 +529,7 @@ const TransactionTable__TransactionList__Root: ViewStyle = function (viewProps)
     };
 };
 
-const TransactionTable__TransactionList__Button1__Icon: IconStyle = function (iconProps)
+const TransactionTable__DataList__Button1__Icon: IconStyle = function (iconProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
     const dataListContext = DataListContextHook.useDataListContext();
@@ -558,7 +558,7 @@ const TransactionTable__TransactionList__Button1__Icon: IconStyle = function (ic
     };
 };
 
-const TransactionTable__TransactionList__Button1__Label: TextStyle = function (textProps)
+const TransactionTable__DataList__Button1__Label: TextStyle = function (textProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
     const dataListContext = DataListContextHook.useDataListContext();
@@ -587,7 +587,7 @@ const TransactionTable__TransactionList__Button1__Label: TextStyle = function (t
     };
 };
 
-const TransactionTable__TransactionList__Button1: ButtonStyle = function (buttonProps)
+const TransactionTable__DataList__Button1: ButtonStyle = function (buttonProps)
 {
     const dataListContext = DataListContextHook.useDataListContext();
 
@@ -596,12 +596,12 @@ const TransactionTable__TransactionList__Button1: ButtonStyle = function (button
 
     return {
         ...inheritedStyle,
-        Icon: TransactionTable__TransactionList__Button1__Icon,
-        Label: TransactionTable__TransactionList__Button1__Label
+        Icon: TransactionTable__DataList__Button1__Icon,
+        Label: TransactionTable__DataList__Button1__Label
     };
 };
 
-const TransactionTable__TransactionList__Button2__Root: PressableStyle = function (pressableProps, pressableState)
+const TransactionTable__DataList__Button2__Root: PressableStyle = function (pressableProps, pressableState)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
     const dataListContext = DataListContextHook.useDataListContext();
@@ -624,7 +624,7 @@ const TransactionTable__TransactionList__Button2__Root: PressableStyle = functio
     };
 };
 
-const TransactionTable__TransactionList__Button2__Icon: IconStyle = function (iconProps)
+const TransactionTable__DataList__Button2__Icon: IconStyle = function (iconProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
     const dataListContext = DataListContextHook.useDataListContext();
@@ -656,7 +656,7 @@ const TransactionTable__TransactionList__Button2__Icon: IconStyle = function (ic
     };
 };
 
-const TransactionTable__TransactionList__Button2__Label: TextStyle = function (textProps)
+const TransactionTable__DataList__Button2__Label: TextStyle = function (textProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
     const dataListContext = DataListContextHook.useDataListContext();
@@ -688,7 +688,7 @@ const TransactionTable__TransactionList__Button2__Label: TextStyle = function (t
     };
 };
 
-const TransactionTable__TransactionList__Button2: ButtonStyle = function (buttonProps)
+const TransactionTable__DataList__Button2: ButtonStyle = function (buttonProps)
 {
     const dataListContext = DataListContextHook.useDataListContext();
 
@@ -697,13 +697,13 @@ const TransactionTable__TransactionList__Button2: ButtonStyle = function (button
 
     return {
         ...inheritedStyle,
-        Root: TransactionTable__TransactionList__Button2__Root,
-        Icon: TransactionTable__TransactionList__Button2__Icon,
-        Label: TransactionTable__TransactionList__Button2__Label
+        Root: TransactionTable__DataList__Button2__Root,
+        Icon: TransactionTable__DataList__Button2__Icon,
+        Label: TransactionTable__DataList__Button2__Label
     };
 };
 
-const TransactionTable__TransactionList__Button3__Icon: IconStyle = function (iconProps)
+const TransactionTable__DataList__Button3__Icon: IconStyle = function (iconProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
     const dataListContext = DataListContextHook.useDataListContext();
@@ -723,7 +723,7 @@ const TransactionTable__TransactionList__Button3__Icon: IconStyle = function (ic
     };
 };
 
-const TransactionTable__TransactionList__Button3__Label: TextStyle = function (textProps)
+const TransactionTable__DataList__Button3__Label: TextStyle = function (textProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
     const dataListContext = DataListContextHook.useDataListContext();
@@ -743,7 +743,7 @@ const TransactionTable__TransactionList__Button3__Label: TextStyle = function (t
     };
 };
 
-const TransactionTable__TransactionList__Button3: ButtonStyle = function (buttonProps)
+const TransactionTable__DataList__Button3: ButtonStyle = function (buttonProps)
 {
     const dataListContext = DataListContextHook.useDataListContext();
 
@@ -752,19 +752,68 @@ const TransactionTable__TransactionList__Button3: ButtonStyle = function (button
 
     return {
         ...inheritedStyle,
-        Icon: TransactionTable__TransactionList__Button3__Icon,
-        Label: TransactionTable__TransactionList__Button3__Label
+        Icon: TransactionTable__DataList__Button3__Icon,
+        Label: TransactionTable__DataList__Button3__Label
     };
 };
 
-const TransactionTable__TransactionList: DataListStyle = function (scrollViewProps)
+const TransactionTable__DataList__TopHr: ViewStyle = function (viewProps)
+{
+    const dataListContext = DataListContextHook.useDataListContext();
+    const transactionTableContext = TransactionTableContextHook.useTransactionTableContext();
+
+    const isDraftMode = transactionTableContext.props.mode === TransactionRecord.Mode.Draft;
+    const isEditMode = transactionTableContext.props.mode === TransactionRecord.Mode.Edit;
+    const isDeleteMode = transactionTableContext.props.mode === TransactionRecord.Mode.Delete;
+
+    const inheritedStyle = DataListVariant.Default(dataListContext.props)
+        .TopHr(viewProps);
+
+    return {
+        ...inheritedStyle,
+        backgroundColor: isDraftMode || isEditMode
+            ? Color.Blue
+            : isDeleteMode
+                ? Color.Red
+                : Color.Neutral
+    };
+};
+
+const TransactionTable__DataList__BottomHr: ViewStyle = function (viewProps)
+{
+    const dataListContext = DataListContextHook.useDataListContext();
+    const transactionTableContext = TransactionTableContextHook.useTransactionTableContext();
+
+    const isRunningOnMobileApp = useEnvironment("MobileApp");
+    const isDraftMode = transactionTableContext.props.mode === TransactionRecord.Mode.Draft;
+    const isEditMode = transactionTableContext.props.mode === TransactionRecord.Mode.Edit;
+    const isDeleteMode = transactionTableContext.props.mode === TransactionRecord.Mode.Delete;
+
+    const inheritedStyle = DataListVariant.Default(dataListContext.props)
+        .BottomHr(viewProps);
+
+    return {
+        ...inheritedStyle,
+        backgroundColor: isRunningOnMobileApp
+            ? Color.Transparent
+            : isDraftMode || isEditMode
+                ? Color.Blue
+                : isDeleteMode
+                    ? Color.Red
+                    : Color.Background
+    };
+};
+
+const TransactionTable__DataList: DataListStyle = function (scrollViewProps)
 {
     return {
         ...DataListVariant.Default(scrollViewProps),
-        Root: TransactionTable__TransactionList__Root,
-        Button1: TransactionTable__TransactionList__Button1,
-        Button2: TransactionTable__TransactionList__Button2,
-        Button3: TransactionTable__TransactionList__Button3
+        Root: TransactionTable__DataList__Root,
+        Button1: TransactionTable__DataList__Button1,
+        Button2: TransactionTable__DataList__Button2,
+        Button3: TransactionTable__DataList__Button3,
+        TopHr: TransactionTable__DataList__TopHr,
+        BottomHr: TransactionTable__DataList__BottomHr
     };
 };
 
@@ -1258,7 +1307,7 @@ export const Default: TransactionTableStyle = function ()
         Calendar: TransactionTable__Calendar,
         DatePicker: TransactionTable__DatePicker,
         Summary: TransactionTable__Summary,
-        TransactionList: TransactionTable__TransactionList,
+        DataList: TransactionTable__DataList,
         TransactionRecord: TransactionTable__TransactionRecord
     };
 };

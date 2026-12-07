@@ -2,7 +2,7 @@ import {ButtonContextHook, type ButtonStyle} from "@miniskylab/antimatter-button
 import {Color} from "@miniskylab/antimatter-color-scheme";
 import {DataListAnimationHook, DataListContextHook, type DataListStyle, DataListVariant} from "@miniskylab/antimatter-data-list";
 import {DropdownMenuContextHook, type DropdownMenuStyle, DropdownMenuVariant, MenuItemStatus} from "@miniskylab/antimatter-dropdown-menu";
-import {CursorType, Layer} from "@miniskylab/antimatter-framework";
+import {CursorType, Layer, useEnvironment} from "@miniskylab/antimatter-framework";
 import {type IconStyle, IconVariant} from "@miniskylab/antimatter-icon";
 import {InputFieldAnimationHook, InputFieldContextHook, type InputFieldStyle, InputFieldVariant} from "@miniskylab/antimatter-input-field";
 import {ProgressStripesContextHook, type ProgressStripesStyle, ProgressStripesVariant} from "@miniskylab/antimatter-motion-graphics";
@@ -271,13 +271,74 @@ const TodoList__DataList__Button3: ButtonStyle = function (buttonProps)
     };
 };
 
+const TodoList__DataList__TopHr: ViewStyle = function (viewProps)
+{
+    const dataListContext = DataListContextHook.useDataListContext();
+    const todoListContext = TodoListContextHook.useTodoListContext();
+
+    const isAlarmMode = todoListContext.props.mode === Reminder.Mode.Alarm;
+    const isDraftMode = todoListContext.props.mode === Reminder.Mode.Draft;
+    const isEditMode = todoListContext.props.mode === Reminder.Mode.Edit;
+    const isDeleteMode = todoListContext.props.mode === Reminder.Mode.Delete;
+    const isDismissMode = todoListContext.props.mode === Reminder.Mode.Dismiss;
+
+    const inheritedStyle = DataListVariant.Default(dataListContext.props)
+        .TopHr(viewProps);
+
+    return {
+        ...inheritedStyle,
+        backgroundColor: isAlarmMode
+            ? Color.Purple
+            : isDismissMode
+                ? Color.Gold
+                : isDraftMode || isEditMode
+                    ? Color.Blue
+                    : isDeleteMode
+                        ? Color.Red
+                        : Color.Neutral
+    };
+};
+
+const TodoList__DataList__BottomHr: ViewStyle = function (viewProps)
+{
+    const dataListContext = DataListContextHook.useDataListContext();
+    const todoListContext = TodoListContextHook.useTodoListContext();
+
+    const isRunningOnMobileApp = useEnvironment("MobileApp");
+    const isAlarmMode = todoListContext.props.mode === Reminder.Mode.Alarm;
+    const isDraftMode = todoListContext.props.mode === Reminder.Mode.Draft;
+    const isEditMode = todoListContext.props.mode === Reminder.Mode.Edit;
+    const isDeleteMode = todoListContext.props.mode === Reminder.Mode.Delete;
+    const isDismissMode = todoListContext.props.mode === Reminder.Mode.Dismiss;
+
+    const inheritedStyle = DataListVariant.Default(dataListContext.props)
+        .BottomHr(viewProps);
+
+    return {
+        ...inheritedStyle,
+        backgroundColor: isRunningOnMobileApp
+            ? Color.Transparent
+            : isAlarmMode
+                ? Color.Purple
+                : isDismissMode
+                    ? Color.Gold
+                    : isDraftMode || isEditMode
+                        ? Color.Blue
+                        : isDeleteMode
+                            ? Color.Red
+                            : Color.Background
+    };
+};
+
 const TodoList__DataList: DataListStyle = function (dataListProps)
 {
     return {
         ...DataListVariant.Default(dataListProps),
         Button1: TodoList__DataList__Button1,
         Button2: TodoList__DataList__Button2,
-        Button3: TodoList__DataList__Button3
+        Button3: TodoList__DataList__Button3,
+        TopHr: TodoList__DataList__TopHr,
+        BottomHr: TodoList__DataList__BottomHr
     };
 };
 
