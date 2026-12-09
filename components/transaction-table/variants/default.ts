@@ -1,7 +1,13 @@
 import {ButtonContextHook, type ButtonStyle} from "@miniskylab/antimatter-button";
 import {CalendarContextHook, type CalendarStyle, CalendarVariant} from "@miniskylab/antimatter-calendar";
 import {Color} from "@miniskylab/antimatter-color-scheme";
-import {DataListAnimationHook, DataListContextHook, type DataListStyle, DataListVariant} from "@miniskylab/antimatter-data-list";
+import {
+    DataListAnimationHook,
+    DataListContextHook,
+    DataListDisplayPanelTheme,
+    type DataListStyle,
+    DataListVariant
+} from "@miniskylab/antimatter-data-list";
 import {DatePickerContextHook, type DatePickerStyle, DatePickerVariant} from "@miniskylab/antimatter-date-picker";
 import {DropdownMenuContextHook, type DropdownMenuStyle, DropdownMenuVariant, MenuItemStatus} from "@miniskylab/antimatter-dropdown-menu";
 import {CursorType, Layer, useEnvironment, useResponsiveStyle} from "@miniskylab/antimatter-framework";
@@ -762,6 +768,7 @@ const TransactionTable__DataList__TopHr: ViewStyle = function (viewProps)
     const dataListContext = DataListContextHook.useDataListContext();
     const transactionTableContext = TransactionTableContextHook.useTransactionTableContext();
 
+    const theme = dataListContext.props.displayPanel?.theme;
     const isDraftMode = transactionTableContext.props.mode === TransactionRecord.Mode.Draft;
     const isEditMode = transactionTableContext.props.mode === TransactionRecord.Mode.Edit;
     const isDeleteMode = transactionTableContext.props.mode === TransactionRecord.Mode.Delete;
@@ -771,9 +778,9 @@ const TransactionTable__DataList__TopHr: ViewStyle = function (viewProps)
 
     return {
         ...inheritedStyle,
-        backgroundColor: isDraftMode || isEditMode
+        backgroundColor: isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
             ? Color.Blue
-            : isDeleteMode
+            : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
                 ? Color.Red
                 : Color.Neutral
     };
@@ -784,6 +791,7 @@ const TransactionTable__DataList__BottomHr: ViewStyle = function (viewProps)
     const dataListContext = DataListContextHook.useDataListContext();
     const transactionTableContext = TransactionTableContextHook.useTransactionTableContext();
 
+    const theme = dataListContext.props.displayPanel?.theme;
     const isRunningOnMobileApp = useEnvironment("MobileApp");
     const isDraftMode = transactionTableContext.props.mode === TransactionRecord.Mode.Draft;
     const isEditMode = transactionTableContext.props.mode === TransactionRecord.Mode.Edit;
@@ -796,9 +804,9 @@ const TransactionTable__DataList__BottomHr: ViewStyle = function (viewProps)
         ...inheritedStyle,
         backgroundColor: isRunningOnMobileApp
             ? Color.Transparent
-            : isDraftMode || isEditMode
+            : isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
                 ? Color.Blue
-                : isDeleteMode
+                : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
                     ? Color.Red
                     : Color.Background
     };
