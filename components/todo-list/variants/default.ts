@@ -1,6 +1,12 @@
 import {ButtonContextHook, type ButtonStyle} from "@miniskylab/antimatter-button";
 import {Color} from "@miniskylab/antimatter-color-scheme";
-import {DataListAnimationHook, DataListContextHook, type DataListStyle, DataListVariant} from "@miniskylab/antimatter-data-list";
+import {
+    DataListAnimationHook,
+    DataListContextHook,
+    DataListDisplayPanelTheme,
+    type DataListStyle,
+    DataListVariant
+} from "@miniskylab/antimatter-data-list";
 import {DropdownMenuContextHook, type DropdownMenuStyle, DropdownMenuVariant, MenuItemStatus} from "@miniskylab/antimatter-dropdown-menu";
 import {CursorType, Layer, useEnvironment} from "@miniskylab/antimatter-framework";
 import {type IconStyle, IconVariant} from "@miniskylab/antimatter-icon";
@@ -276,6 +282,7 @@ const TodoList__DataList__TopHr: ViewStyle = function (viewProps)
     const dataListContext = DataListContextHook.useDataListContext();
     const todoListContext = TodoListContextHook.useTodoListContext();
 
+    const theme = dataListContext.props.displayPanel?.theme;
     const isAlarmMode = todoListContext.props.mode === Reminder.Mode.Alarm;
     const isDraftMode = todoListContext.props.mode === Reminder.Mode.Draft;
     const isEditMode = todoListContext.props.mode === Reminder.Mode.Edit;
@@ -289,11 +296,11 @@ const TodoList__DataList__TopHr: ViewStyle = function (viewProps)
         ...inheritedStyle,
         backgroundColor: isAlarmMode
             ? Color.Purple
-            : isDismissMode
+            : isDismissMode || theme === DataListDisplayPanelTheme.Cautious
                 ? Color.Gold
-                : isDraftMode || isEditMode
+                : isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
                     ? Color.Blue
-                    : isDeleteMode
+                    : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
                         ? Color.Red
                         : Color.Neutral
     };
@@ -304,6 +311,7 @@ const TodoList__DataList__BottomHr: ViewStyle = function (viewProps)
     const dataListContext = DataListContextHook.useDataListContext();
     const todoListContext = TodoListContextHook.useTodoListContext();
 
+    const theme = dataListContext.props.displayPanel?.theme;
     const isRunningOnMobileApp = useEnvironment("MobileApp");
     const isAlarmMode = todoListContext.props.mode === Reminder.Mode.Alarm;
     const isDraftMode = todoListContext.props.mode === Reminder.Mode.Draft;
@@ -320,11 +328,11 @@ const TodoList__DataList__BottomHr: ViewStyle = function (viewProps)
             ? Color.Transparent
             : isAlarmMode
                 ? Color.Purple
-                : isDismissMode
+                : isDismissMode || theme === DataListDisplayPanelTheme.Cautious
                     ? Color.Gold
-                    : isDraftMode || isEditMode
+                    : isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
                         ? Color.Blue
-                        : isDeleteMode
+                        : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
                             ? Color.Red
                             : Color.Background
     };
