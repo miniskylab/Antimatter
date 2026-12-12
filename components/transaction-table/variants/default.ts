@@ -218,12 +218,32 @@ const TransactionTable__Summary__Root: ViewStyle = function (viewProps)
     };
 };
 
+const TransactionTable__Summary__Connector: ViewStyle = function (viewProps)
+{
+    const summaryContext = Summary.ContextHook.useSummaryContext();
+
+    return {
+        ...ViewVariant.Default(viewProps),
+        flexGrow: 1,
+        alignSelf: "flex-start",
+        height: 24,
+        borderTopWidth: 1,
+        borderBottomWidth: 1,
+        borderStyle: "solid",
+        borderColor: Color.Background,
+        marginTop: 33,
+        marginHorizontal: 10,
+        ...(!summaryContext.props.sectionLegendMainLabel && !summaryContext.props.sectionLegendSubLabel) && {
+            opacity: 0,
+            height: 0
+        }
+    };
+};
+
 const TransactionTable__Summary__Section1: ViewStyle = function (viewProps)
 {
     return {
         ...ViewVariant.Default(viewProps),
-        flexGrow: 1,
-        flexBasis: "33%",
         marginBottom: -5,
         alignItems: "flex-start"
     };
@@ -240,17 +260,49 @@ const TransactionTable__Summary__Section1Label: TextStyle = function (textProps)
     };
 };
 
-const TransactionTable__Summary__Section1Amount: TextStyle = function (textProps)
+const TransactionTable__Summary__Section1MainValue: TextStyle = function (textProps)
 {
     return {
         ...TextVariant.Default(textProps),
-        lineHeight: 25,
+        lineHeight: 27,
         fontSize: 20,
         fontWeight: "bold",
-        color: Color.Green,
-        ...useResponsiveStyle("Large", {
-            lineHeight: 30
-        })
+        color: Color.Green
+    };
+};
+
+const TransactionTable__Summary__Section1SubValue: TextStyle = function (textProps)
+{
+    return {
+        ...TextVariant.Default(textProps),
+        lineHeight: 21,
+        fontSize: 15,
+        color: Color.Green
+    };
+};
+
+const TransactionTable__Summary__SectionLegend: ViewStyle = function (viewProps)
+{
+    return {
+        ...TransactionTable__Summary__Section1(viewProps),
+        alignItems: "center",
+        paddingTop: 19
+    };
+};
+
+const TransactionTable__Summary__SectionLegendMainLabel: TextStyle = function (textProps)
+{
+    return {
+        ...TransactionTable__Summary__Section1MainValue(textProps),
+        color: Color.Background
+    };
+};
+
+const TransactionTable__Summary__SectionLegendSubLabel: TextStyle = function (textProps)
+{
+    return {
+        ...TransactionTable__Summary__Section1SubValue(textProps),
+        color: Color.Background
     };
 };
 
@@ -269,44 +321,19 @@ const TransactionTable__Summary__Section2Label: TextStyle = function (textProps)
     };
 };
 
-const TransactionTable__Summary__Section2Amount: TextStyle = function (textProps)
+const TransactionTable__Summary__Section2MainValue: TextStyle = function (textProps)
 {
     return {
-        ...TransactionTable__Summary__Section1Amount(textProps),
+        ...TransactionTable__Summary__Section1MainValue(textProps),
         color: Color.Gold
     };
 };
 
-const TransactionTable__Summary__Indicator: ViewStyle = function (viewProps)
+const TransactionTable__Summary__Section2SubValue: TextStyle = function (textProps)
 {
     return {
-        ...TransactionTable__Summary__Section1(viewProps),
-        flexGrow: 0,
-        flexShrink: 0,
-        flexBasis: 135,
-        alignItems: "center"
-    };
-};
-
-const TransactionTable__Summary__Indicator__Icon: IconStyle = function (iconProps)
-{
-    return {
-        ...IconVariant.Default(iconProps),
-        height: 25,
-        paddingTop: 6,
-        fontSize: 16,
-        color: Color.Red
-    };
-};
-
-const TransactionTable__Summary__Indicator__Label: TextStyle = function (textProps)
-{
-    return {
-        ...TextVariant.Default(textProps),
-        height: 20,
-        fontSize: 15,
-        fontWeight: "bold",
-        color: Color.Red
+        ...TransactionTable__Summary__Section1SubValue(textProps),
+        color: Color.Gold
     };
 };
 
@@ -506,15 +533,18 @@ const TransactionTable__Summary: Summary.Style = function ()
 {
     return {
         Root: TransactionTable__Summary__Root,
+        Connector: TransactionTable__Summary__Connector,
         Section1: TransactionTable__Summary__Section1,
         Section1Label: TransactionTable__Summary__Section1Label,
-        Section1Amount: TransactionTable__Summary__Section1Amount,
+        Section1MainValue: TransactionTable__Summary__Section1MainValue,
+        Section1SubValue: TransactionTable__Summary__Section1SubValue,
+        SectionLegend: TransactionTable__Summary__SectionLegend,
+        SectionLegendMainLabel: TransactionTable__Summary__SectionLegendMainLabel,
+        SectionLegendSubLabel: TransactionTable__Summary__SectionLegendSubLabel,
         Section2: TransactionTable__Summary__Section2,
         Section2Label: TransactionTable__Summary__Section2Label,
-        Section2Amount: TransactionTable__Summary__Section2Amount,
-        Indicator: TransactionTable__Summary__Indicator,
-        IndicatorIcon: TransactionTable__Summary__Indicator__Icon,
-        IndicatorLabel: TransactionTable__Summary__Indicator__Label,
+        Section2MainValue: TransactionTable__Summary__Section2MainValue,
+        Section2SubValue: TransactionTable__Summary__Section2SubValue,
         ProgressBar: TransactionTable__Summary__ProgressBar
     };
 };

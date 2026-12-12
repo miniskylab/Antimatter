@@ -294,14 +294,14 @@ const TodoList__DataList__TopHr: ViewStyle = function (viewProps)
 
     return {
         ...inheritedStyle,
-        backgroundColor: isAlarmMode
-            ? Color.Purple
-            : isDismissMode || theme === DataListDisplayPanelTheme.Cautious
-                ? Color.Gold
-                : isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
-                    ? Color.Blue
-                    : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
-                        ? Color.Red
+        backgroundColor: isDismissMode || theme === DataListDisplayPanelTheme.Cautious
+            ? Color.Gold
+            : isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
+                ? Color.Blue
+                : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
+                    ? Color.Red
+                    : isAlarmMode
+                        ? Color.Purple
                         : Color.Neutral
     };
 };
@@ -326,14 +326,14 @@ const TodoList__DataList__BottomHr: ViewStyle = function (viewProps)
         ...inheritedStyle,
         backgroundColor: isRunningOnMobileApp
             ? Color.Transparent
-            : isAlarmMode
-                ? Color.Purple
-                : isDismissMode || theme === DataListDisplayPanelTheme.Cautious
-                    ? Color.Gold
-                    : isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
-                        ? Color.Blue
-                        : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
-                            ? Color.Red
+            : isDismissMode || theme === DataListDisplayPanelTheme.Cautious
+                ? Color.Gold
+                : isDraftMode || isEditMode || theme === DataListDisplayPanelTheme.Highlighted
+                    ? Color.Blue
+                    : isDeleteMode || theme === DataListDisplayPanelTheme.Negative
+                        ? Color.Red
+                        : isAlarmMode
+                            ? Color.Purple
                             : Color.Background
     };
 };

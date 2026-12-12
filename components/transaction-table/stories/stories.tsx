@@ -283,7 +283,9 @@ export const Playground: Story = {
         transactionNamePlaceholder: "Transaction Name",
         summary: {
             section1Label: "Iaculis",
-            section2Label: "Lorem",
+            sectionLegendMainLabel: "Lorem Ipsum",
+            sectionLegendSubLabel: "Dolor Sit Amet",
+            section2Label: "Adipiscing",
             ...TestData.getSummaryFigures(TransactionRecord.Mode.ReadOnly, today)
         },
         selectedDate: today,

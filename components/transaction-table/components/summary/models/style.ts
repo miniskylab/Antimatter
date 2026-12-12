@@ -6,14 +6,17 @@ import {Props} from "./props";
 
 export type Style = (summaryProps: WithoutStyle<Props>) => {
     Root: ViewStyle;
+    Connector: ViewStyle;
     Section1: ViewStyle;
     Section1Label: TextStyle;
-    Section1Amount: TextStyle;
+    Section1MainValue: TextStyle;
+    Section1SubValue: TextStyle;
+    SectionLegend: ViewStyle;
+    SectionLegendMainLabel: TextStyle;
+    SectionLegendSubLabel: TextStyle;
     Section2: ViewStyle;
     Section2Label: TextStyle;
-    Section2Amount: TextStyle;
-    Indicator: ViewStyle;
-    IndicatorIcon: TextStyle;
-    IndicatorLabel: TextStyle;
+    Section2MainValue: TextStyle;
+    Section2SubValue: TextStyle;
     ProgressBar: RangeSliderStyle;
 };

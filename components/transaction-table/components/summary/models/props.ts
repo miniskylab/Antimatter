@@ -1,7 +1,5 @@
 import {ComponentProps, IsDefined, IsNotEmpty, IsNumber, IsString, Max, Min} from "@miniskylab/antimatter-framework";
-import {Type} from "class-transformer";
-import {IsOptional, ValidateNested} from "class-validator";
-import {Indicator} from "../classes";
+import {IsOptional} from "class-validator";
 import {type Style} from "./style";
 
 export class Props extends ComponentProps<Style>
@@ -15,7 +13,25 @@ export class Props extends ComponentProps<Style>
     @IsNotEmpty()
     @IsString()
     @IsDefined()
-    readonly section1Value: string;
+    readonly section1MainValue: string;
+
+
+    @IsNotEmpty()
+    @IsString()
+    @IsOptional()
+    readonly section1SubValue?: string;
+
+
+    @IsNotEmpty()
+    @IsString()
+    @IsOptional()
+    readonly sectionLegendMainLabel?: string;
+
+
+    @IsNotEmpty()
+    @IsString()
+    @IsOptional()
+    readonly sectionLegendSubLabel?: string;
 
 
     @IsNotEmpty()
@@ -27,13 +43,13 @@ export class Props extends ComponentProps<Style>
     @IsNotEmpty()
     @IsString()
     @IsDefined()
-    readonly section2Value: string;
+    readonly section2MainValue: string;
 
 
+    @IsNotEmpty()
+    @IsString()
     @IsOptional()
-    @ValidateNested()
-    @Type(() => Indicator)
-    readonly indicator?: Indicator;
+    readonly section2SubValue?: string;
 
 
     @Min(0)

@@ -1,5 +1,5 @@
 import {Ts} from "@miniskylab/antimatter-framework";
-import {TransactionRecord} from "../components";
+import {Summary, TransactionRecord} from "../components";
 import {TransactionTableProps} from "../models";
 
 export function getExecutedDateFrom(date: Date): Date
@@ -50,7 +50,7 @@ export function getSummaryFigures(
     transactionGroup2Filter: (transaction: TransactionRecord.Data) => boolean,
     selectedDate: TransactionTableProps["selectedDate"],
     selectedTransaction?: TransactionTableProps["selectedTransaction"]
-): Pick<NonNullable<TransactionTableProps["summary"]>, "section1Value" | "section2Value" | "progressBarValue">
+): Summary.Figure
 {
     const selectedMonthTransactions = filterTransactionsForSelectedMonth(transactions, selectedDate);
     mergeData(mode, selectedMonthTransactions, selectedTransaction);
@@ -66,14 +66,18 @@ export function getSummaryFigures(
         .forEach(txnId => { transactionGroup2[txnId] = selectedMonthTransactions[txnId]; });
 
     const transactionGroup1TotalAmount = getTotalAmount(transactionGroup1);
+    const transactionGroup1SelectedDateAmount = getSelectedDateAmount(selectedDate, transactionGroup1);
     const transactionGroup2TotalAmount = getTotalAmount(transactionGroup2);
+    const transactionGroup2SelectedDateAmount = getSelectedDateAmount(selectedDate, transactionGroup2);
     const ratio = transactionGroup1TotalAmount !== 0
         ? Ts.Number.clamp(1 - (transactionGroup2TotalAmount / transactionGroup1TotalAmount), 0, 1)
         : 0;
 
     return {
-        section1Value: transactionGroup1TotalAmount.toLocaleString("en-us"),
-        section2Value: transactionGroup2TotalAmount.toLocaleString("en-us"),
+        section1MainValue: transactionGroup1TotalAmount.toLocaleString("en-us"),
+        section1SubValue: transactionGroup1SelectedDateAmount.toLocaleString("en-us"),
+        section2MainValue: transactionGroup2TotalAmount.toLocaleString("en-us"),
+        section2SubValue: transactionGroup2SelectedDateAmount.toLocaleString("en-us"),
         progressBarValue: ratio
     };
 }
@@ -126,4 +130,19 @@ function getTotalAmount(transactions: TransactionTableProps["transactions"]): nu
     Object.values(transactions).forEach(x => { totalAmount += x.amount; });
 
     return totalAmount;
+}
+
+function getSelectedDateAmount(selectedDate: Date | undefined, transactions: TransactionTableProps["transactions"]): number
+{
+    if (!selectedDate || !transactions)
+    {
+        return 0;
+    }
+
+    let selectedDateAmount = 0;
+    Object.values(transactions)
+        .filter(x => Ts.Date.isEqualDate(x.executedDate, selectedDate))
+        .forEach(x => { selectedDateAmount += x.amount; });
+
+    return selectedDateAmount;
 }
