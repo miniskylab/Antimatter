@@ -88,6 +88,16 @@ export function random(min: number, max: number): number
     return Math.random() * (max - min) + min;
 }
 
+export function toPercent(anyNumber: number): number
+{
+    if (isNullOrUndefined(anyNumber))
+    {
+        return NaN;
+    }
+
+    return anyNumber * 100;
+}
+
 export function ensurePercent(anyNumber: number): number
 {
     if (isNullOrUndefined(anyNumber))

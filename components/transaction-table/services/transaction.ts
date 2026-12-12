@@ -70,7 +70,7 @@ export function getSummaryFigures(
     const transactionGroup2TotalAmount = getTotalAmount(transactionGroup2);
     const transactionGroup2SelectedDateAmount = getSelectedDateAmount(selectedDate, transactionGroup2);
     const ratio = transactionGroup1TotalAmount !== 0
-        ? Ts.Number.clamp(1 - (transactionGroup2TotalAmount / transactionGroup1TotalAmount), 0, 1)
+        ? (1 - (transactionGroup2TotalAmount / transactionGroup1TotalAmount))
         : 0;
 
     return {

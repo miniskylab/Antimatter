@@ -1,4 +1,4 @@
-import {ComponentProps, IsDefined, IsNotEmpty, IsNumber, IsString, Max, Min} from "@miniskylab/antimatter-framework";
+import {ComponentProps, IsDefined, IsNotEmpty, IsNumber, IsString} from "@miniskylab/antimatter-framework";
 import {IsOptional} from "class-validator";
 import {type Style} from "./style";
 
@@ -25,13 +25,13 @@ export class Props extends ComponentProps<Style>
     @IsNotEmpty()
     @IsString()
     @IsOptional()
-    readonly sectionLegendMainLabel?: string;
+    readonly sectionBridgeMainLabel?: string;
 
 
     @IsNotEmpty()
     @IsString()
     @IsOptional()
-    readonly sectionLegendSubLabel?: string;
+    readonly sectionBridgeSubLabel?: string;
 
 
     @IsNotEmpty()
@@ -52,8 +52,6 @@ export class Props extends ComponentProps<Style>
     readonly section2SubValue?: string;
 
 
-    @Min(0)
-    @Max(1)
     @IsNumber()
     @IsOptional()
     readonly progressBarValue?: number;

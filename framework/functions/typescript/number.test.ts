@@ -1,4 +1,4 @@
-import {clamp, degreesToRadians, ensurePercent, percentToRadians, random, shorten} from "./number";
+import {clamp, degreesToRadians, ensurePercent, percentToRadians, random, shorten, toPercent} from "./number";
 
 describe("how to use 'clamp(...)'", () =>
 {
@@ -212,6 +212,27 @@ describe("how to use 'random(...)'", () =>
                 expect(result).toBeLessThanOrEqual(max);
             }
         }
+    });
+});
+
+describe("how to use 'toPercent(...)'", () =>
+{
+    it("multiplies the given number by 100", () =>
+    {
+        const testCases = [
+            {input: NaN, expectedResult: NaN},
+            {input: -NaN, expectedResult: NaN},
+            {input: Infinity, expectedResult: Infinity},
+            {input: -Infinity, expectedResult: -Infinity},
+            {input: -12, expectedResult: -1200},
+            {input: -1, expectedResult: -100},
+            {input: -0.6, expectedResult: -60},
+            {input: 0, expectedResult: 0},
+            {input: 0.6, expectedResult: 60},
+            {input: 1, expectedResult: 100},
+            {input: 12, expectedResult: 1200}
+        ];
+        testCases.forEach(x => { expect(toPercent(x.input)).toBe(x.expectedResult); });
     });
 });
 
