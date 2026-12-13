@@ -386,7 +386,7 @@ const TransactionTable__Summary__ProgressBar__Track: ViewStyle = function (viewP
 
     return {
         ...inheritedStyle,
-        marginTop: 3,
+        marginTop: 5,
         marginBottom: 3,
         ...useResponsiveStyle("Large", {
             marginTop: 8,

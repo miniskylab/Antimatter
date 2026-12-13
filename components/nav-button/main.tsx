@@ -56,7 +56,7 @@ export function NavButton({
     {
         if (clientSideNavigation)
         {
-            clientSideNavigation.navigate(destination);
+            clientSideNavigation.navigate(destination, {}, {pop: true, merge: false});
         }
         else if (isEnvironment("WebBrowser"))
         {
