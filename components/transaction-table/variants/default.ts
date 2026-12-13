@@ -374,8 +374,7 @@ const TransactionTable__Summary__ProgressBar__Root: ViewStyle = function (viewPr
 
     return {
         ...inheritedStyle,
-        flexBasis: "100%",
-        marginTop: -10
+        flexBasis: "100%"
     };
 };
 
@@ -387,10 +386,11 @@ const TransactionTable__Summary__ProgressBar__Track: ViewStyle = function (viewP
 
     return {
         ...inheritedStyle,
-        marginTop: 8,
+        marginTop: 3,
         marginBottom: 3,
         ...useResponsiveStyle("Large", {
-            marginBottom: 5
+            marginTop: 8,
+            marginBottom: 2
         })
     };
 };
