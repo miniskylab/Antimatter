@@ -37,6 +37,7 @@ export enum DefaultIconSet
     Download = "download",
     Calendar = "calendar",
     WiFi = "wifi",
+    Offline = "offline",
     Document = "document",
     FloppyDisk = "floppy-disk",
     XMarkInsideCircle = "x-mark-inside-circle",
