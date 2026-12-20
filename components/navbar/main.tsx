@@ -11,11 +11,12 @@ import * as Variant from "./variants";
  */
 export function Navbar({
     style = Variant.Default,
+    currentRoute,
     tabs = []
 }: NavbarProps): JSX.Element
 {
     const props: AllPropertiesMustPresent<NavbarProps> = {
-        style, tabs
+        style, currentRoute, tabs
     };
 
     const context = useComponentContext<NavbarContext>({props});
@@ -26,7 +27,7 @@ export function Navbar({
     return (
         <NavbarContext.Provider value={context}>
             <View style={computedStyle.Root}>
-                {tabs.map((tab, tabIndex) => <NavButton key={tabIndex} style={computedStyle.Tab} {...tab} />)}
+                {tabs.map((x, i) => <NavButton key={i} style={computedStyle.Tab} {...x} />)}
             </View>
         </NavbarContext.Provider>
     );

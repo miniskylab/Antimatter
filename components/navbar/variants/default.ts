@@ -3,6 +3,7 @@ import {Color} from "@miniskylab/antimatter-color-scheme";
 import {CursorType} from "@miniskylab/antimatter-framework";
 import {type IconStyle} from "@miniskylab/antimatter-icon";
 import {NavButtonContextHook, type NavButtonStyle, NavButtonVariant} from "@miniskylab/antimatter-nav-button";
+import {NavbarContextHook} from "@miniskylab/antimatter-navbar";
 import {PressableContextHook, type PressableStyle} from "@miniskylab/antimatter-pressable";
 import {type TextStyle} from "@miniskylab/antimatter-text";
 import {type ViewStyle, ViewVariant} from "@miniskylab/antimatter-view";
@@ -28,7 +29,10 @@ const Navbar__Root: ViewStyle = function (viewProps)
 const Navbar__Tab__Root: PressableStyle = function (pressableProps, pressableState)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
+    const navbarContext = NavbarContextHook.useNavbarContext();
     const navButtonContext = NavButtonContextHook.useNavButtonContext();
+
+    const isSelectedTab = navbarContext.props.currentRoute === navButtonContext.props.destination;
 
     const inheritedStyle = NavButtonVariant.Default(navButtonContext.props)(buttonContext.props).Root(pressableProps, pressableState);
 
@@ -42,7 +46,11 @@ const Navbar__Tab__Root: PressableStyle = function (pressableProps, pressableSta
         paddingVertical: 0,
         paddingHorizontal: 0,
         opacity: 1,
-        cursor: navButtonContext.props.disabled ? CursorType.Default : CursorType.Pointer,
+        cursor: isSelectedTab
+            ? CursorType.Default
+            : navButtonContext.props.disabled
+                ? CursorType.NotAllowed
+                : CursorType.Pointer,
         ...pressableState.pressed
             ? {
                 borderColor: Color.Blue,
@@ -58,8 +66,11 @@ const Navbar__Tab__Root: PressableStyle = function (pressableProps, pressableSta
 const Navbar__Tab__Icon: IconStyle = function (iconProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
+    const navbarContext = NavbarContextHook.useNavbarContext();
     const navButtonContext = NavButtonContextHook.useNavButtonContext();
     const pressableContext = PressableContextHook.usePressableContext();
+
+    const isSelectedTab = navbarContext.props.currentRoute === navButtonContext.props.destination;
 
     const inheritedStyle = NavButtonVariant.Default(navButtonContext.props)(buttonContext.props).Icon(iconProps);
 
@@ -69,19 +80,26 @@ const Navbar__Tab__Icon: IconStyle = function (iconProps)
         height: 32,
         paddingTop: 5,
         fontSize: 25,
-        color: pressableContext.state.pressed
-            ? Color.Ambient
-            : pressableContext.props.disabled || pressableContext.state.hovered
-                ? Color.Blue
-                : Color.White
+        color: isSelectedTab
+            ? Color.Blue
+            : pressableContext.props.disabled
+                ? Color.Background
+                : pressableContext.state.pressed
+                    ? Color.Ambient
+                    : pressableContext.state.hovered
+                        ? Color.Blue
+                        : Color.White
     };
 };
 
 const Navbar__Tab__Label: TextStyle = function (textProps)
 {
     const buttonContext = ButtonContextHook.useButtonContext();
+    const navbarContext = NavbarContextHook.useNavbarContext();
     const navButtonContext = NavButtonContextHook.useNavButtonContext();
     const pressableContext = PressableContextHook.usePressableContext();
+
+    const isSelectedTab = navbarContext.props.currentRoute === navButtonContext.props.destination;
 
     const inheritedStyle = NavButtonVariant.Default(navButtonContext.props)(buttonContext.props).Label(textProps);
 
@@ -91,11 +109,15 @@ const Navbar__Tab__Label: TextStyle = function (textProps)
         paddingLeft: 0,
         paddingRight: 0,
         fontSize: 13,
-        color: pressableContext.state.pressed
-            ? Color.Ambient
-            : pressableContext.props.disabled || pressableContext.state.hovered
-                ? Color.Blue
-                : Color.White
+        color: isSelectedTab
+            ? Color.Blue
+            : pressableContext.props.disabled
+                ? Color.Background
+                : pressableContext.state.pressed
+                    ? Color.Ambient
+                    : pressableContext.state.hovered
+                        ? Color.Blue
+                        : Color.White
     };
 };
 

@@ -11,13 +11,21 @@ const NavbarWithValidation = withValidation(Navbar, NavbarProps);
 export default {
     component: Navbar,
     title: "Components/Navigation Bar",
-    render: args => <NavbarWithValidation {...args} tabs={TestData.getTabs()} key={Sb.useNewKeyIfAnyOfTheseChanges([args.style])}/>
+    render: args => (
+        <NavbarWithValidation
+            {...args}
+            key={Sb.useNewKeyIfAnyOfTheseChanges([args.style])}
+            currentRoute={TestData.getCurrentRoute()}
+            tabs={TestData.getTabs()}
+        />
+    )
 } satisfies Meta<typeof Navbar>;
 type Story = StoryObj<typeof Navbar>;
 
 export const Playground: Story = {
     argTypes: {
         style: Sb.styleSelector(Variant),
+        currentRoute: Sb.locked,
         tabs: Sb.locked
     },
     args: {
