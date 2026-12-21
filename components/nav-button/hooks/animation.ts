@@ -20,7 +20,7 @@ export function useIconHoverAnimation(): ComponentAnimation
             case Target.NewWindowOrTab:
             {
                 Animated.timing(iconScale, {
-                    toValue: pressableContext.state.hovered ? 1.4 : 1,
+                    toValue: pressableContext.state.isHovered ? 1.4 : 1,
                     duration: 200,
                     easing: Easing.linear,
                     useNativeDriver: false
@@ -32,7 +32,7 @@ export function useIconHoverAnimation(): ComponentAnimation
             case Target.SameWindowOrTab:
             {
                 Animated.timing(iconTranslateX, {
-                    toValue: pressableContext.state.hovered ? 8 : 0,
+                    toValue: pressableContext.state.isHovered ? 8 : 0,
                     duration: 200,
                     easing: Easing.linear,
                     useNativeDriver: false
@@ -40,7 +40,7 @@ export function useIconHoverAnimation(): ComponentAnimation
                 break;
             }
         }
-    }, [pressableContext.state.hovered]);
+    }, [pressableContext.state.isHovered]);
 
     return {
         animatedStyle: {

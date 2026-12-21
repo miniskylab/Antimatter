@@ -207,9 +207,9 @@ const ConsentForm__DenyButton__Icon: IconStyle = function (iconProps)
     return {
         ...inheritedStyle,
         fontSize: 12,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Blue
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -226,9 +226,9 @@ const ConsentForm__DenyButton__Label: TextStyle = function (textProps)
         ...inheritedStyle,
         fontSize: 12,
         fontWeight: "bold",
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Blue
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };

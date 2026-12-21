@@ -33,18 +33,18 @@ export default {
                     }
                 }
                 : undefined,
-            addNewReminderButton: {...args.addNewReminderButton, disabled: true},
-            saveReminderButton: {...args.saveReminderButton, disabled: true},
-            deleteReminderButton: {...args.deleteReminderButton, disabled: true},
-            cancelButton: {...args.cancelButton, disabled: true},
-            customButton: {...args.customButton, disabled: true}
+            addNewReminderButton: {...args.addNewReminderButton, isDisabled: true},
+            saveReminderButton: {...args.saveReminderButton, isDisabled: true},
+            deleteReminderButton: {...args.deleteReminderButton, isDisabled: true},
+            cancelButton: {...args.cancelButton, isDisabled: true},
+            customButton: {...args.customButton, isDisabled: true}
         };
         const unbusySettings: UnbusySettings = {
-            addNewReminderButton: {...args.addNewReminderButton, disabled: false},
-            saveReminderButton: {...args.saveReminderButton, disabled: false},
-            deleteReminderButton: {...args.deleteReminderButton, disabled: false},
-            cancelButton: {...args.cancelButton, disabled: false},
-            customButton: {...args.customButton, disabled: false}
+            addNewReminderButton: {...args.addNewReminderButton, isDisabled: false},
+            saveReminderButton: {...args.saveReminderButton, isDisabled: false},
+            deleteReminderButton: {...args.deleteReminderButton, isDisabled: false},
+            cancelButton: {...args.cancelButton, isDisabled: false},
+            customButton: {...args.customButton, isDisabled: false}
         };
 
         const [, setArgs] = useArgs<TodoListProps>();

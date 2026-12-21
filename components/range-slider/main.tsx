@@ -17,12 +17,12 @@ export function RangeSlider({
     value,
     pipsSettings,
     knobIcon = DefaultIconSet.Circle,
-    disabled = false,
+    isDisabled = false,
     onChange
 }: RangeSliderProps): JSX.Element
 {
     const props: AllPropertiesMustPresent<RangeSliderProps> = {
-        style, minValue, maxValue, value, knobIcon, pipsSettings, disabled, onChange
+        style, minValue, maxValue, value, knobIcon, pipsSettings, isDisabled, onChange
     };
 
     const freeZoneWidthRef = useRef<number>(0);
@@ -38,14 +38,14 @@ export function RangeSlider({
                 <View style={computedStyle.Track}>
                     <View
                         style={computedStyle.StopperLeft}
-                        onStartShouldSetResponder={() => !disabled}
-                        onResponderStart={disabled ? undefined : () => { update(0); }}
+                        onStartShouldSetResponder={() => !isDisabled}
+                        onResponderStart={isDisabled ? undefined : () => { update(0); }}
                     />
                     <View
                         style={computedStyle.FreeZone}
-                        onStartShouldSetResponder={() => !disabled}
-                        onResponderStart={disabled ? undefined : event => { update(event.nativeEvent.locationX); }}
-                        onResponderMove={disabled ? undefined : event => { update(event.nativeEvent.locationX); }}
+                        onStartShouldSetResponder={() => !isDisabled}
+                        onResponderStart={isDisabled ? undefined : event => { update(event.nativeEvent.locationX); }}
+                        onResponderMove={isDisabled ? undefined : event => { update(event.nativeEvent.locationX); }}
                         onLayout={event => { freeZoneWidthRef.current = event.nativeEvent.layout.width; }}
                     >
                         <View
@@ -65,8 +65,8 @@ export function RangeSlider({
                     </View>
                     <View
                         style={computedStyle.StopperRight}
-                        onStartShouldSetResponder={() => !disabled}
-                        onResponderStart={disabled ? undefined : () => { update(freeZoneWidthRef.current); }}
+                        onStartShouldSetResponder={() => !isDisabled}
+                        onResponderStart={isDisabled ? undefined : () => { update(freeZoneWidthRef.current); }}
                     />
                 </View>
                 {pipsSettings && (

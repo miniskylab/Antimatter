@@ -24,7 +24,7 @@ export const TestData = {
             return {
                 label: tabName,
                 icon: tabIcon,
-                disabled: tabName === selectedTabName || tabName === TabName.Suscipit,
+                isDisabled: tabName === selectedTabName || tabName === TabName.Suscipit,
                 destination: decodeURIComponent(windowLocationUrl.href)
             };
         });

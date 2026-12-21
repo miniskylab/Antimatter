@@ -18,7 +18,7 @@ export class PressableProps extends ComponentProps<PressableStyle>
 
     @IsBoolean()
     @IsOptional()
-    readonly disabled?: boolean;
+    readonly isDisabled?: boolean;
 
 
     @IsOptional()

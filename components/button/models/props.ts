@@ -36,7 +36,7 @@ export class ButtonProps extends ComponentProps<ButtonStyle>
      */
     @IsBoolean()
     @IsOptional()
-    readonly disabled?: boolean;
+    readonly isDisabled?: boolean;
 
 
     /**

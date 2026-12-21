@@ -69,7 +69,7 @@ export class RangeSliderProps extends ComponentProps<RangeSliderStyle>
      */
     @IsBoolean()
     @IsOptional()
-    readonly disabled?: boolean;
+    readonly isDisabled?: boolean;
 
 
     /**

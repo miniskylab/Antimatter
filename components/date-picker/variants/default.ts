@@ -118,12 +118,12 @@ const DatePicker__Addon__Icon: IconStyle = function (iconProps)
         ...inheritedStyle,
         fontSize: 16,
         color: datePickerContext.props.isCalendarOpen
-            ? pressableContext.state.pressed
+            ? pressableContext.state.isPressed
                 ? Color.White
                 : Color.Blue
-            : pressableContext.state.pressed
+            : pressableContext.state.isPressed
                 ? Color.Blue
-                : pressableContext.state.hovered
+                : pressableContext.state.isHovered
                     ? Color.White
                     : Color.Neutral
     };

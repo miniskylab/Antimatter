@@ -19,7 +19,7 @@ export const Playground: Story = {
         openIn: Sb.enumDropdown(Target),
         label: Sb.text(),
         icon: Sb.enumDropdown(DefaultIconSet),
-        disabled: Sb.boolean()
+        isDisabled: Sb.boolean()
     },
     args: {
         style: Sb.getVariantName(Variant, Variant.Default),
@@ -27,7 +27,7 @@ export const Playground: Story = {
         openIn: Target.SameWindowOrTab,
         label: "Navigate to home page",
         icon: DefaultIconSet.ChevronRight,
-        disabled: false
+        isDisabled: false
     },
     render: args => <NavButtonWithValidation {...args} key={Sb.useNewKeyIfAnyOfTheseChanges([args.style])}/>
 };

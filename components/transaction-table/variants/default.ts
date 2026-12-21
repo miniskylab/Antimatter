@@ -615,9 +615,9 @@ const TransactionTable__DataList__Button1__Icon: IconStyle = function (iconProps
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isDraftMode || isEditMode
                     ? Color.Blue
@@ -644,9 +644,9 @@ const TransactionTable__DataList__Button1__Label: TextStyle = function (textProp
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isDraftMode || isEditMode
                     ? Color.Blue
@@ -711,9 +711,9 @@ const TransactionTable__DataList__Button2__Icon: IconStyle = function (iconProps
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isDraftMode || isReadOnlyMode
                     ? Color.Background
@@ -743,9 +743,9 @@ const TransactionTable__DataList__Button2__Label: TextStyle = function (textProp
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isDraftMode || isReadOnlyMode
                     ? Color.Background
@@ -784,9 +784,9 @@ const TransactionTable__DataList__Button3__Icon: IconStyle = function (iconProps
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -804,9 +804,9 @@ const TransactionTable__DataList__Button3__Label: TextStyle = function (textProp
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -918,7 +918,7 @@ const TransactionTable__TransactionRecord__Root: PressableStyle = function (pres
                 : [() => elasticHeightAnimation, () => flashHighlightAnimation];
         },
         animationOverride: {
-            ...((!hasSelectedTransaction && pressableState.hovered) || isSelectedTransactionRecord) && {
+            ...((!hasSelectedTransaction && pressableState.isHovered) || isSelectedTransactionRecord) && {
                 zIndex: Layer.AlwaysOnTop,
                 borderColor: Color.Blue,
                 backgroundColor: Color.Blue__a10,
@@ -1196,9 +1196,9 @@ const TransactionTable__TransactionRecord__TagSelector__MenuItem__Root: Pressabl
         borderWidth: 1,
         borderStyle: "solid",
         borderColor: isHighlighted ? Color.Green : Color.Neutral,
-        backgroundColor: menuItem?.status === MenuItemStatus.Selected || pressableState.pressed
+        backgroundColor: menuItem?.status === MenuItemStatus.Selected || pressableState.isPressed
             ? isHighlighted ? Color.Green : Color.Neutral
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? isHighlighted ? Color.Green__a10 : Color.Neutral__a10
                 : Color.Transparent
     };
@@ -1222,9 +1222,9 @@ const TransactionTable__TransactionRecord__TagSelector__MenuItem__Label: TextSty
         ...inheritedStyle,
         paddingRight: 0,
         fontSize: 12,
-        color: menuItem?.status === MenuItemStatus.Selected || pressableContext.state.pressed
+        color: menuItem?.status === MenuItemStatus.Selected || pressableContext.state.isPressed
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isHighlighted
                     ? Color.Green

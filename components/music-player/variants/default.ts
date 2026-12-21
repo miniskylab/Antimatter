@@ -130,7 +130,7 @@ const MusicPlayer__ShuffleButton__Icon: IconStyle = function (iconProps)
     return {
         ...inheritedStyle,
         fontSize: 23,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.White
             : musicPlayerContext.props.isShuffleEnabled
                 ? Color.Blue
@@ -154,9 +154,9 @@ const MusicPlayer__PlayPreviousButton__Icon: IconStyle = function (iconProps)
     return {
         ...MusicPlayer__ShuffleButton__Icon(iconProps),
         fontSize: 30,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Blue
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -192,7 +192,7 @@ const MusicPlayer__RepeatModeButton__Icon: IconStyle = function (iconProps)
     return {
         ...MusicPlayer__ShuffleButton__Icon(iconProps),
         fontSize: 32,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.White
             : musicPlayerContext.props.repeatMode === RepeatMode.One
                 ? Color.Gold
@@ -227,7 +227,7 @@ const MusicPlayer__PlaylistButton__Icon: IconStyle = function (iconProps)
     return {
         ...MusicPlayer__ShuffleButton__Icon(iconProps),
         fontSize: 25,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.White
             : musicPlayerContext.props.isPlaylistSelectionEnabled
                 ? Color.Blue
@@ -268,7 +268,7 @@ const MusicPlayer__AudioRow__Root: PressableStyle = function (pressableProps, pr
     const musicPlayerContext = MusicPlayerContextHook.useMusicPlayerContext();
 
     const isRunningInsideWebBrowser = isEnvironment("WebBrowser");
-    const isPressableAndHovered = audioRowContext.props.onPress && pressableState.hovered;
+    const isPressableAndHovered = audioRowContext.props.onPress && pressableState.isHovered;
 
     return {
         ...PressableVariant.Default(pressableProps, pressableState),
@@ -290,12 +290,12 @@ const MusicPlayer__AudioRow__Root: PressableStyle = function (pressableProps, pr
             ? {
                 borderColor: Color.Ambient,
                 backgroundColor: audioRowContext.props.isExcludedFromActivePlaylist ? Color.Red : Color.Green,
-                ...isRunningInsideWebBrowser && pressableState.hovered && {
+                ...isRunningInsideWebBrowser && pressableState.isHovered && {
                     borderStyle: "dashed",
                     borderColor: Color.White,
                     zIndex: Layer.AlwaysOnTop
                 },
-                ...isRunningInsideWebBrowser && pressableState.pressed && {
+                ...isRunningInsideWebBrowser && pressableState.isPressed && {
                     borderStyle: "solid",
                     borderColor: Color.Ambient,
                     backgroundColor: Color.White,
@@ -303,12 +303,12 @@ const MusicPlayer__AudioRow__Root: PressableStyle = function (pressableProps, pr
                 }
             }
             : {
-                ...isRunningInsideWebBrowser && pressableState.hovered && {
+                ...isRunningInsideWebBrowser && pressableState.isHovered && {
                     backgroundColor: Color.Neutral,
                     borderColor: Color.Ambient,
                     zIndex: Layer.Higher
                 },
-                ...isRunningInsideWebBrowser && pressableState.pressed && {
+                ...isRunningInsideWebBrowser && pressableState.isPressed && {
                     backgroundColor: Color.White,
                     borderColor: Color.Ambient,
                     zIndex: Layer.Higher
@@ -329,7 +329,7 @@ const MusicPlayer__AudioRow__AudioName: TextStyle = function (textProps)
     const musicPlayerContext = MusicPlayerContextHook.useMusicPlayerContext();
 
     const isRunningInsideWebBrowser = isEnvironment("WebBrowser");
-    const isHoveredOrPressed = pressableContext.state.hovered || pressableContext.state.pressed;
+    const isHoveredOrPressed = pressableContext.state.isHovered || pressableContext.state.isPressed;
 
     return {
         ...TextVariant.Default(textProps),
@@ -351,7 +351,7 @@ const MusicPlayer__AudioRow__AudioDuration: TextStyle = function (textProps)
     const musicPlayerContext = MusicPlayerContextHook.useMusicPlayerContext();
 
     const isRunningInsideWebBrowser = isEnvironment("WebBrowser");
-    const isHoveredOrPressed = pressableContext.state.hovered || pressableContext.state.pressed;
+    const isHoveredOrPressed = pressableContext.state.isHovered || pressableContext.state.isPressed;
 
     return {
         ...TextVariant.Default(textProps),

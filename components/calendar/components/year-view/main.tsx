@@ -40,7 +40,7 @@ export function Component({
                         <YearContext.Provider key={yearInfo.value} value={useMemo(() => yearInfo, [...Object.values(yearInfo)])}>
                             <Button
                                 style={computedStyle.GridCell}
-                                disabled={outOfSupportedYearRange}
+                                isDisabled={outOfSupportedYearRange}
                                 label={outOfSupportedYearRange ? EMPTY_STRING : yearInfo.value.toString()}
                                 onPress={outOfSupportedYearRange ? undefined : () => { onYearPress?.(yearInfo.value); }}
                             />

@@ -48,10 +48,10 @@ const Navbar__Tab__Root: PressableStyle = function (pressableProps, pressableSta
         opacity: 1,
         cursor: isSelectedTab
             ? CursorType.Default
-            : navButtonContext.props.disabled
+            : navButtonContext.props.isDisabled
                 ? CursorType.NotAllowed
                 : CursorType.Pointer,
-        ...pressableState.pressed
+        ...pressableState.isPressed
             ? {
                 borderColor: Color.Blue,
                 backgroundColor: Color.Blue
@@ -82,11 +82,11 @@ const Navbar__Tab__Icon: IconStyle = function (iconProps)
         fontSize: 25,
         color: isSelectedTab
             ? Color.Blue
-            : pressableContext.props.disabled
+            : pressableContext.props.isDisabled
                 ? Color.Background
-                : pressableContext.state.pressed
+                : pressableContext.state.isPressed
                     ? Color.Ambient
-                    : pressableContext.state.hovered
+                    : pressableContext.state.isHovered
                         ? Color.Blue
                         : Color.White
     };
@@ -111,11 +111,11 @@ const Navbar__Tab__Label: TextStyle = function (textProps)
         fontSize: 13,
         color: isSelectedTab
             ? Color.Blue
-            : pressableContext.props.disabled
+            : pressableContext.props.isDisabled
                 ? Color.Background
-                : pressableContext.state.pressed
+                : pressableContext.state.isPressed
                     ? Color.Ambient
-                    : pressableContext.state.hovered
+                    : pressableContext.state.isHovered
                         ? Color.Blue
                         : Color.White
     };

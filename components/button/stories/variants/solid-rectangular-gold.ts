@@ -16,12 +16,12 @@ const Button__Root: PressableStyle = function (pressableProps, pressableState)
     return {
         ...inheritedStyle,
         flexDirection: "row-reverse",
-        ...pressableState.pressed
+        ...pressableState.isPressed
             ? {
                 borderColor: Color.Gold__b10,
                 backgroundColor: Color.Gold__b10
             }
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? {
                     borderColor: Color.Gold__w25,
                     backgroundColor: Color.Gold__w25
@@ -43,12 +43,12 @@ const Button__Icon: IconStyle = function (iconProps)
     useEffect(() =>
     {
         Animated.timing(iconTranslateX, {
-            toValue: pressableContext.state.hovered ? 5 : 0,
+            toValue: pressableContext.state.isHovered ? 5 : 0,
             duration: 200,
             easing: Easing.linear,
             useNativeDriver: false
         }).start();
-    }, [pressableContext.state.hovered]);
+    }, [pressableContext.state.isHovered]);
 
     const inheritedStyle = ButtonVariant.SolidRectangular(buttonContext.props).Icon(iconProps);
 

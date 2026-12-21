@@ -60,7 +60,7 @@ export function LoginForm({
                 <Button
                     style={computedStyle.LoginButton}
                     label={loginButton.label}
-                    disabled={!state.username || !state.password}
+                    isDisabled={!state.username || !state.password}
                     onPress={() => { onLogin?.(state.username, state.password); }}
                 />
             </View>

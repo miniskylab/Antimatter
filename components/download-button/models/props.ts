@@ -55,5 +55,5 @@ export class DownloadButtonProps extends ComponentProps<DownloadButtonStyle>
      */
     @IsBoolean()
     @IsOptional()
-    readonly disabled?: boolean;
+    readonly isDisabled?: boolean;
 }

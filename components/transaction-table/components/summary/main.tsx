@@ -71,7 +71,7 @@ export function Component({
                         minValue={0}
                         maxValue={1}
                         value={Ts.Number.clamp(progressBarValue, 0, 1)}
-                        disabled={true}
+                        isDisabled={true}
                     />
                 )}
             </View>

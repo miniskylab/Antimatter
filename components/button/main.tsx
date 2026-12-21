@@ -13,12 +13,12 @@ export function Button({
     style,
     label = EMPTY_STRING,
     icon,
-    disabled = false,
+    isDisabled = false,
     onPress
 }: ButtonProps): JSX.Element
 {
     const props: AllPropertiesMustPresent<ButtonProps> = {
-        style, label, icon, disabled, onPress
+        style, label, icon, isDisabled, onPress
     };
 
     if (!style)
@@ -32,7 +32,7 @@ export function Button({
 
     return (
         <ButtonContext.Provider value={context}>
-            <Pressable style={computedStyle.Root} disabled={disabled} onPress={onPress}>
+            <Pressable style={computedStyle.Root} isDisabled={isDisabled} onPress={onPress}>
                 {!!icon && <Icon style={computedStyle.Icon} name={icon} pointerEvents={"none"} selectable={false}/>}
                 {!!label && (
                     <Text

@@ -15,12 +15,12 @@ export function Toggle({
     style = Variant.Default,
     status = Status.Unchecked,
     icon = DefaultIconSet.Circle,
-    disabled = false,
+    isDisabled = false,
     onChange
 }: ToggleProps): JSX.Element
 {
     const props: AllPropertiesMustPresent<ToggleProps> = {
-        style, status, icon, disabled, onChange
+        style, status, icon, isDisabled, onChange
     };
 
     const context = useComponentContext<ToggleContext>({props});
@@ -31,7 +31,7 @@ export function Toggle({
     return (
         <ToggleContext.Provider value={context}>
             <View style={computedStyle.Root}>
-                <Pressable style={computedStyle.Container} onPress={() => { onChange?.(getNewStatus()); }} disabled={disabled}>
+                <Pressable style={computedStyle.Container} onPress={() => { onChange?.(getNewStatus()); }} isDisabled={isDisabled}>
                     <Icon style={computedStyle.Icon} name={icon} selectable={false} pointerEvents={"none"}/>
                 </Pressable>
             </View>

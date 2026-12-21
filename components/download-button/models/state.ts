@@ -1,4 +1,4 @@
 export type DownloadButtonState = {
     readonly blobURL: string;
-    readonly disabled: boolean;
+    readonly isDisabled: boolean;
 };

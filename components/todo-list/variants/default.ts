@@ -46,9 +46,9 @@ const TodoList__DataList__Button1__Icon: IconStyle = function (iconProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isAlarmMode
                     ? Color.Purple
@@ -81,9 +81,9 @@ const TodoList__DataList__Button1__Label: TextStyle = function (textProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isAlarmMode
                     ? Color.Purple
@@ -160,9 +160,9 @@ const TodoList__DataList__Button2__Icon: IconStyle = function (iconProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isDraftMode || isReadOnlyMode || isAlarmMode || isDismissMode
                     ? Color.Background
@@ -194,9 +194,9 @@ const TodoList__DataList__Button2__Label: TextStyle = function (textProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isDraftMode || isReadOnlyMode || isAlarmMode || isDismissMode
                     ? Color.Background
@@ -235,9 +235,9 @@ const TodoList__DataList__Button3__Icon: IconStyle = function (iconProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -255,9 +255,9 @@ const TodoList__DataList__Button3__Label: TextStyle = function (textProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -362,7 +362,7 @@ const TodoList__Reminder__Root: PressableStyle = function (pressableProps, press
     const isAlarmedReminder = reminderContext.props.mode === Reminder.Mode.Alarm;
     const isSelectedReminder = reminderContext.props.id === todoListContext.props.selectedReminder?.id;
     const isSelectableReminder = !hasSelectedReminder && !hasBusyReminders && (isReadOnlyMode || isAlarmedReminder);
-    const isHoveredReminder = pressableState.hovered && isSelectableReminder;
+    const isHoveredReminder = pressableState.isHovered && isSelectableReminder;
 
     return {
         ...PressableVariant.Default(pressableProps, pressableState),
@@ -776,9 +776,9 @@ const TodoList__Reminder__TagSelector__MenuItem__Root: PressableStyle = function
         borderWidth: 1,
         borderStyle: "solid",
         borderColor: isHighlighted ? Color.Blue : Color.Neutral,
-        backgroundColor: menuItem?.status === MenuItemStatus.Selected || pressableState.pressed
+        backgroundColor: menuItem?.status === MenuItemStatus.Selected || pressableState.isPressed
             ? isHighlighted ? Color.Blue : Color.Neutral
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? isHighlighted ? Color.Blue__a10 : Color.Neutral__a10
                 : Color.Transparent
     };
@@ -802,9 +802,9 @@ const TodoList__Reminder__TagSelector__MenuItem__Label: TextStyle = function (te
         ...inheritedStyle,
         paddingRight: 0,
         fontSize: 12,
-        color: menuItem?.status === MenuItemStatus.Selected || pressableContext.state.pressed
+        color: menuItem?.status === MenuItemStatus.Selected || pressableContext.state.isPressed
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : isHighlighted
                     ? Color.Blue
@@ -1130,9 +1130,9 @@ const TodoList__Reminder__SuspenseToggle__Icon: IconStyle = function (iconProps)
         ...inheritedStyle,
         display: "flex",
         fontSize: 24,
-        color: toggleContext.props.status === Status.Checked || pressableContext.state.pressed
+        color: toggleContext.props.status === Status.Checked || pressableContext.state.isPressed
             ? Color.Gold
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -1168,9 +1168,9 @@ const TodoList__Reminder__RescheduleForwardToggle__Icon: IconStyle = function (i
 
     return {
         ...TodoList__Reminder__SuspenseToggle__Icon(iconProps),
-        color: toggleContext.props.status === Status.Checked || pressableContext.state.pressed
+        color: toggleContext.props.status === Status.Checked || pressableContext.state.isPressed
             ? Color.Green
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -1226,9 +1226,9 @@ const TodoList__Reminder__SilenceToggle__Icon: IconStyle = function (iconProps)
         ...inheritedStyle,
         display: "flex",
         fontSize: 24,
-        color: toggleContext.props.status === Status.Checked || pressableContext.state.pressed
+        color: toggleContext.props.status === Status.Checked || pressableContext.state.isPressed
             ? Color.Red
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -1268,9 +1268,9 @@ const TodoList__Reminder__UseLunarCalendarToggle__Icon: IconStyle = function (ic
         ...inheritedStyle,
         display: "flex",
         fontSize: 24,
-        color: toggleContext.props.status === Status.Checked || pressableContext.state.pressed
+        color: toggleContext.props.status === Status.Checked || pressableContext.state.isPressed
             ? Color.Purple
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };

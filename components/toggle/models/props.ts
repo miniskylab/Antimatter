@@ -32,7 +32,7 @@ export class ToggleProps extends ComponentProps<ToggleStyle>
      */
     @IsBoolean()
     @IsOptional()
-    readonly disabled?: boolean;
+    readonly isDisabled?: boolean;
 
 
     /**

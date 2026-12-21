@@ -19,12 +19,12 @@ const NavButton__Button__Root: PressableStyle = function (pressableProps, pressa
         paddingVertical: 6,
         paddingHorizontal: 15,
         userSelect: "none",
-        ...pressableState.pressed
+        ...pressableState.isPressed
             ? {
                 borderColor: Color.Gray__b10,
                 backgroundColor: Color.Gray__b10
             }
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? {
                     borderColor: Color.Gray__w25,
                     backgroundColor: Color.Gray__w25

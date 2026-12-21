@@ -158,14 +158,14 @@ export const TodoList = forwardRef(function TodoList(
             case Reminder.Mode.Alarm:
                 return {
                     button1: {...dismissAllAlarmButton},
-                    button2: {icon: DefaultIconSet.Alarm, label: "Alarm-Mode", disabled: true},
-                    button3: {...cancelButton, disabled: true}
+                    button2: {icon: DefaultIconSet.Alarm, label: "Alarm-Mode", isDisabled: true},
+                    button3: {...cancelButton, isDisabled: true}
                 };
 
             case Reminder.Mode.Draft:
                 return {
                     button1: {...saveReminderButton},
-                    button2: {icon: DefaultIconSet.Quill, label: "Draft-Mode", disabled: true},
+                    button2: {icon: DefaultIconSet.Quill, label: "Draft-Mode", isDisabled: true},
                     button3: {...cancelButton}
                 };
 
@@ -186,7 +186,7 @@ export const TodoList = forwardRef(function TodoList(
             case Reminder.Mode.Dismiss:
                 return {
                     button1: {...saveAndDismissAlarmButton},
-                    button2: {icon: DefaultIconSet.NoMic, label: "Dismiss-Mode", disabled: true},
+                    button2: {icon: DefaultIconSet.NoMic, label: "Dismiss-Mode", isDisabled: true},
                     button3: {...cancelButton}
                 };
 
@@ -194,8 +194,8 @@ export const TodoList = forwardRef(function TodoList(
             case Reminder.Mode.ReadOnly:
                 return {
                     button1: {...addNewReminderButton},
-                    button2: {icon: DefaultIconSet.Eye, label: "Read-Only", disabled: true},
-                    button3: customButton ? {...customButton} : {...cancelButton, disabled: true}
+                    button2: {icon: DefaultIconSet.Eye, label: "Read-Only", isDisabled: true},
+                    button3: customButton ? {...customButton} : {...cancelButton, isDisabled: true}
                 };
         }
     }

@@ -32,7 +32,7 @@ export function Dialog({
             <View style={computedStyle.Root}>
                 <Text style={computedStyle.Title}>{title}</Text>
                 <Text style={computedStyle.Subtitle}>{subtitle}</Text>
-                <Button style={computedStyle.ConfirmButton} icon={icon} onPress={onConfirm} disabled={!onConfirm}/>
+                <Button style={computedStyle.ConfirmButton} icon={icon} onPress={onConfirm} isDisabled={!onConfirm}/>
             </View>
         </DialogContext.Provider>
     );

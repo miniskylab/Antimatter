@@ -74,9 +74,9 @@ const FilePicker__FileSelectionButton__Icon: IconStyle = function (iconProps)
         ...inheritedStyle,
         flexGrow: 1,
         fontSize: 28,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -97,9 +97,9 @@ const FilePicker__FileSelectionButton__Label: TextStyle = function (textProps)
         paddingHorizontal: 0,
         fontSize: 12,
         fontWeight: "bold",
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -242,9 +242,9 @@ const FilePicker__FileRow__DeleteButton__Icon: IconStyle = function (iconProps)
     return {
         ...inheritedStyle,
         fontSize: 14,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };

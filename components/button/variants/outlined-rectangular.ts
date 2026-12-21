@@ -20,12 +20,12 @@ const Button__Root: PressableStyle = function (pressableProps, pressableState)
         borderStyle: "solid",
         borderColor: Color.Blue,
         cursor: CursorType.Pointer,
-        backgroundColor: pressableState.pressed
+        backgroundColor: pressableState.isPressed
             ? Color.Blue
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? Color.Blue__a10
                 : Color.Transparent,
-        ...pressableProps.disabled && {
+        ...pressableProps.isDisabled && {
             opacity: .2,
             cursor: CursorType.NotAllowed,
             borderColor: Color.Neutral
@@ -42,11 +42,11 @@ const Button__Icon: IconStyle = function (iconProps)
         minWidth: 16,
         height: 16,
         fontSize: 16,
-        color: pressableContext.props.disabled
+        color: pressableContext.props.isDisabled
             ? Color.Neutral
-            : pressableContext.state.pressed
+            : pressableContext.state.isPressed
                 ? Color.Ambient
-                : pressableContext.state.hovered
+                : pressableContext.state.isHovered
                     ? Color.White
                     : Color.Blue
     };
@@ -61,11 +61,11 @@ const Button__Label: TextStyle = function (textProps)
         fontSize: 14,
         paddingVertical: 0,
         paddingHorizontal: 10,
-        color: pressableContext.props.disabled
+        color: pressableContext.props.isDisabled
             ? Color.Neutral
-            : pressableContext.state.pressed
+            : pressableContext.state.isPressed
                 ? Color.Ambient
-                : pressableContext.state.hovered
+                : pressableContext.state.isHovered
                     ? Color.White
                     : Color.Blue
     };

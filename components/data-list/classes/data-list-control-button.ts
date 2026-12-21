@@ -16,7 +16,7 @@ export class DataListControlButton
 
     @IsBoolean()
     @IsOptional()
-    readonly disabled?: boolean;
+    readonly isDisabled?: boolean;
 
 
     readonly onPress?: GestureResponderEventHandler;

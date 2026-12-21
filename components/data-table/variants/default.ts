@@ -118,8 +118,8 @@ const DataTable__Button1__Icon: IconStyle = function (iconProps)
         ...dataTableContext.props.mode === Row.Mode.Draft && {color: Color.Blue},
         ...dataTableContext.props.mode === Row.Mode.Edit && {color: Color.Blue},
         ...dataTableContext.props.mode === Row.Mode.Delete && {color: Color.Red},
-        ...pressableContext.state.hovered && {color: Color.White},
-        ...pressableContext.state.pressed && {color: Color.Gray}
+        ...pressableContext.state.isHovered && {color: Color.White},
+        ...pressableContext.state.isPressed && {color: Color.Gray}
     };
 };
 
@@ -144,8 +144,8 @@ const DataTable__Button1__Label: TextStyle = function (textProps)
         ...dataTableContext.props.mode === Row.Mode.Draft && {color: Color.Blue},
         ...dataTableContext.props.mode === Row.Mode.Edit && {color: Color.Blue},
         ...dataTableContext.props.mode === Row.Mode.Delete && {color: Color.Red},
-        ...pressableContext.state.hovered && {color: Color.White},
-        ...pressableContext.state.pressed && {color: Color.Gray}
+        ...pressableContext.state.isHovered && {color: Color.White},
+        ...pressableContext.state.isPressed && {color: Color.Gray}
     };
 };
 
@@ -177,8 +177,8 @@ const DataTable__Button2__Icon: IconStyle = function (iconProps)
         ...dataTableContext.props.mode === Row.Mode.Draft && {color: Color.Blue__a65},
         ...dataTableContext.props.mode === Row.Mode.Edit && {color: Color.Blue},
         ...dataTableContext.props.mode === Row.Mode.Delete && {color: Color.Red},
-        ...pressableContext.state.hovered && {color: Color.White},
-        ...pressableContext.state.pressed && {color: Color.Gray}
+        ...pressableContext.state.isHovered && {color: Color.White},
+        ...pressableContext.state.isPressed && {color: Color.Gray}
     };
 };
 
@@ -192,8 +192,8 @@ const DataTable__Button2__Label: TextStyle = function (textProps)
         ...dataTableContext.props.mode === Row.Mode.Draft && {color: Color.Blue__a65},
         ...dataTableContext.props.mode === Row.Mode.Edit && {color: Color.Blue},
         ...dataTableContext.props.mode === Row.Mode.Delete && {color: Color.Red},
-        ...pressableContext.state.hovered && {color: Color.White},
-        ...pressableContext.state.pressed && {color: Color.Gray}
+        ...pressableContext.state.isHovered && {color: Color.White},
+        ...pressableContext.state.isPressed && {color: Color.Gray}
     };
 };
 
@@ -214,8 +214,8 @@ const DataTable__Button3__Icon: IconStyle = function (iconProps)
     return {
         ...DataTable__Button1__Icon(iconProps),
         color: Color.Neutral,
-        ...pressableContext.state.hovered && {color: Color.White},
-        ...pressableContext.state.pressed && {color: Color.Gray}
+        ...pressableContext.state.isHovered && {color: Color.White},
+        ...pressableContext.state.isPressed && {color: Color.Gray}
     };
 };
 
@@ -226,8 +226,8 @@ const DataTable__Button3__Label: TextStyle = function (textProps)
     return {
         ...DataTable__Button1__Label(textProps),
         color: Color.Neutral,
-        ...pressableContext.state.hovered && {color: Color.White},
-        ...pressableContext.state.pressed && {color: Color.Gray}
+        ...pressableContext.state.isHovered && {color: Color.White},
+        ...pressableContext.state.isPressed && {color: Color.Gray}
     };
 };
 
@@ -263,7 +263,7 @@ const DataTable__DataRow__Root: PressableStyle = function (pressableProps, press
     const rowContext = Row.ContextHook.useRowContext();
 
     const isRunningOnMobileApp = useEnvironment("MobileApp");
-    const isPressableAndHovered = rowContext.props.onPress && pressableState.hovered;
+    const isPressableAndHovered = rowContext.props.onPress && pressableState.isHovered;
 
     return {
         ...PressableVariant.Default(pressableProps, pressableState),
@@ -280,7 +280,7 @@ const DataTable__DataRow__Root: PressableStyle = function (pressableProps, press
         cursor: isPressableAndHovered ? CursorType.Pointer : CursorType.Default,
         zIndex: rowContext.props.mode !== Row.Mode.ReadOnly
             ? Layer.AlwaysOnTop
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? Layer.Higher
                 : Layer.Default,
         ...(isPressableAndHovered || rowContext.props.mode === Row.Mode.Draft || rowContext.props.mode === Row.Mode.Edit) && {

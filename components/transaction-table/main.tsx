@@ -168,7 +168,7 @@ export const TransactionTable = forwardRef(function TransactionTable(
             case TransactionRecord.Mode.Draft:
                 return {
                     button1: {...saveTransactionButton},
-                    button2: {icon: DefaultIconSet.Quill, label: "Draft-Mode", disabled: true},
+                    button2: {icon: DefaultIconSet.Quill, label: "Draft-Mode", isDisabled: true},
                     button3: {...cancelButton}
                 };
 
@@ -190,8 +190,8 @@ export const TransactionTable = forwardRef(function TransactionTable(
             case TransactionRecord.Mode.ReadOnly:
                 return {
                     button1: {...addNewTransactionButton},
-                    button2: {icon: DefaultIconSet.Eye, label: "Read-Only", disabled: true},
-                    button3: customButton ? {...customButton} : {...cancelButton, disabled: true}
+                    button2: {icon: DefaultIconSet.Eye, label: "Read-Only", isDisabled: true},
+                    button3: customButton ? {...customButton} : {...cancelButton, isDisabled: true}
                 };
         }
     }

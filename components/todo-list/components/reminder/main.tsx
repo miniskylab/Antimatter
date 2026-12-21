@@ -114,7 +114,7 @@ export const Component = forwardRef(function Component(
 
     return (
         <ReminderContext.Provider value={context}>
-            <Pressable ref={rootContainerRef} style={computedStyle.Root} onPress={onPress} disabled={isToBeDeleted}>
+            <Pressable ref={rootContainerRef} style={computedStyle.Root} onPress={onPress} isDisabled={isToBeDeleted}>
                 {isShowingProgressStripes && (<ProgressStripes style={computedStyle.ProgressStripes} msAnimationDuration={500}/>)}
                 <Icon style={computedStyle.Icon} name={getReminderIcon()} pointerEvents={"none"}/>
                 <View style={computedStyle.NameTagAndDueDateContainer}>
@@ -311,7 +311,7 @@ export const Component = forwardRef(function Component(
                     style={computedStyle.UseLunarCalendarToggle}
                     icon={DefaultIconSet.YinYang}
                     status={useLunarCalendarToggleStatus === ControlStatus.Highlighted ? ToggleStatus.Checked : ToggleStatus.Unchecked}
-                    disabled={useLunarCalendarToggleStatus === ControlStatus.Disabled}
+                    isDisabled={useLunarCalendarToggleStatus === ControlStatus.Disabled}
                     onChange={onUseLunarCalendarToggleStatusChange}
                 />)}
                 {silenceToggleStatus !== ControlStatus.Hidden && (<Toggle
@@ -324,21 +324,21 @@ export const Component = forwardRef(function Component(
                     style={computedStyle.SuspenseToggle}
                     icon={DefaultIconSet.Zzz}
                     status={suspenseToggleStatus === ControlStatus.Highlighted ? ToggleStatus.Checked : ToggleStatus.Unchecked}
-                    disabled={suspenseToggleStatus === ControlStatus.Disabled}
+                    isDisabled={suspenseToggleStatus === ControlStatus.Disabled}
                     onChange={onSuspenseToggleStatusChange}
                 />}
                 {rescheduleForwardToggleStatus !== ControlStatus.Hidden && (<Toggle
                     style={computedStyle.RescheduleForwardToggle}
                     icon={getRescheduleForwardToggleIcon()}
                     status={rescheduleForwardToggleStatus === ControlStatus.Highlighted ? ToggleStatus.Checked : ToggleStatus.Unchecked}
-                    disabled={rescheduleForwardToggleStatus === ControlStatus.Disabled}
+                    isDisabled={rescheduleForwardToggleStatus === ControlStatus.Disabled}
                     onChange={onRescheduleForwardToggleStatusChange}
                 />)}
                 {rescheduleBackwardToggleStatus !== ControlStatus.Hidden && (<Toggle
                     style={computedStyle.RescheduleBackwardToggle}
                     icon={DefaultIconSet.History}
                     status={rescheduleBackwardToggleStatus === ControlStatus.Highlighted ? ToggleStatus.Checked : ToggleStatus.Unchecked}
-                    disabled={rescheduleBackwardToggleStatus === ControlStatus.Disabled}
+                    isDisabled={rescheduleBackwardToggleStatus === ControlStatus.Disabled}
                     onChange={onRescheduleBackwardToggleStatusChange}
                 />)}
             </View>

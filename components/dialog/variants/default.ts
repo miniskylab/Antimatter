@@ -70,7 +70,7 @@ const Dialog__ConfirmButton__Icon: IconStyle = function (iconProps)
         ...IconVariant.Default(iconProps),
         fontSize: 95,
         color: Color.White,
-        opacity: pressableContext.state.pressed ? .2 : 1
+        opacity: pressableContext.state.isPressed ? .2 : 1
     };
 };
 

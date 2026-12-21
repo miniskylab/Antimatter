@@ -51,10 +51,10 @@ const NavMenu__Link__Root: PressableStyle = function (pressableProps, pressableS
         paddingLeft: 25,
         paddingRight: 0,
         borderWidth: 0,
-        backgroundColor: pressableState.pressed
+        backgroundColor: pressableState.isPressed
             ? Color.Blue
             : Color.Transparent,
-        ...pressableProps.disabled && {
+        ...pressableProps.isDisabled && {
             opacity: 1,
             cursor: CursorType.Default,
             height: 30,
@@ -78,11 +78,11 @@ const NavMenu__Link__Icon: IconStyle = function (iconProps)
         ...inheritedStyle,
         height: undefined,
         fontSize: 14,
-        color: pressableContext.props.disabled
+        color: pressableContext.props.isDisabled
             ? Color.Gainsboro
-            : pressableContext.state.pressed
+            : pressableContext.state.isPressed
                 ? Color.Ambient
-                : pressableContext.state.hovered
+                : pressableContext.state.isHovered
                     ? Color.White
                     : Color.Neutral
     };
@@ -98,11 +98,11 @@ const NavMenu__Link__Label: TextStyle = function (textProps)
     return {
         ...inheritedStyle,
         fontSize: 14,
-        color: pressableContext.props.disabled
+        color: pressableContext.props.isDisabled
             ? Color.Gainsboro
-            : pressableContext.state.pressed
+            : pressableContext.state.isPressed
                 ? Color.Ambient
-                : pressableContext.state.hovered
+                : pressableContext.state.isHovered
                     ? Color.White
                     : Color.Neutral
     };

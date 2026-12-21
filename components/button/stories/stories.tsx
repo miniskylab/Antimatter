@@ -16,14 +16,14 @@ export const Playground: Story = {
         style: Sb.styleSelector(Variant),
         icon: Sb.enumDropdown(DefaultIconSet),
         label: Sb.text(),
-        disabled: Sb.boolean(),
+        isDisabled: Sb.boolean(),
         onPress: Sb.locked
     },
     args: {
         style: Sb.getVariantName(Variant, Variant.SolidRectangular),
         icon: DefaultIconSet.Sun,
         label: "Press me",
-        disabled: false,
+        isDisabled: false,
         onPress: () => alert("Thanks for pressing me!")
     },
     render: args => <ButtonWithValidation {...args} key={Sb.useNewKeyIfAnyOfTheseChanges([args.style])}/>
@@ -112,17 +112,17 @@ export const Disabled: Story = {
                 label={"Disabled"}
                 icon={DefaultIconSet.Sun}
                 style={Variant.SolidRectangular}
-                disabled={true}
+                isDisabled={true}
             />
             <Button
                 label={"Disabled"}
                 style={Variant.OutlinedRectangular}
-                disabled={true}
+                isDisabled={true}
             />
             <Button
                 icon={DefaultIconSet.Sun}
                 style={Variant.OutlinedCircular}
-                disabled={true}
+                isDisabled={true}
             />
         </>
     )

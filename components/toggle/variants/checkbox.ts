@@ -25,12 +25,12 @@ const Toggle__Container: PressableStyle = function (pressableProps, pressableSta
         borderWidth: 3,
         borderStyle: "solid",
         borderColor: Color.Neutral,
-        ...pressableState.hovered && {borderColor: Color.Blue},
-        ...(pressableState.pressed || toggleContext.props.status === Status.Checked) && {
+        ...pressableState.isHovered && {borderColor: Color.Blue},
+        ...(pressableState.isPressed || toggleContext.props.status === Status.Checked) && {
             borderColor: Color.Blue,
             backgroundColor: Color.Blue
         },
-        ...pressableProps.disabled && {
+        ...pressableProps.isDisabled && {
             opacity: .2,
             cursor: CursorType.NotAllowed
         }

@@ -94,7 +94,7 @@ export function DropdownMenu({
                         style={computedStyle.MenuItem}
                         label={menuItem.displayText || menuItemKey}
                         icon={menuItem.status === MenuItemStatus.Selected ? DefaultIconSet.CheckMark : undefined}
-                        disabled={menuItem.status !== MenuItemStatus.Selected && menuItem.status !== undefined}
+                        isDisabled={menuItem.status !== MenuItemStatus.Selected && menuItem.status !== undefined}
                         onPress={() => { onMenuItemPress?.(menuItemKey); }}
                     />
                 </MenuItemKeyContext.Provider>

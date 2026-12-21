@@ -10,19 +10,19 @@ export const Pressable = forwardRef(function Pressable(
         style = Variant.Default,
         children,
         tabIndex = 0,
-        disabled = false,
+        isDisabled = false,
         onPress
     }: PressableProps,
     ref: RefObject<PressableInstance>
 ): JSX.Element | null
 {
     const props: AllPropertiesMustPresent<PressableProps> = {
-        style, children, tabIndex, disabled, onPress
+        style, children, tabIndex, isDisabled, onPress
     };
 
-    const [hovered, setHovered] = useState(false);
-    const [pressed, setPressed] = useState(false);
-    const state: PressableState = {hovered, pressed};
+    const [isHovered, setIsHovered] = useState(false);
+    const [isPressed, setIsPressed] = useState(false);
+    const state: PressableState = {isHovered, isPressed};
 
     const internalRef = useRef<PressableInstance>(null);
 
@@ -33,10 +33,10 @@ export const Pressable = forwardRef(function Pressable(
 
     useImperativeHandle(ref, () => ({...internalRef.current!, ...imperativeHandles}), []);
 
-    if (disabled && (hovered || pressed))
+    if (isDisabled && (isHovered || isPressed))
     {
-        setHovered(false);
-        setPressed(false);
+        setIsHovered(false);
+        setIsPressed(false);
         return null;
     }
 
@@ -46,11 +46,11 @@ export const Pressable = forwardRef(function Pressable(
                 ref={internalRef}
                 style={computedStyle}
                 tabIndex={tabIndex}
-                onHoverIn={() => { setHovered(!disabled); }}
-                onHoverOut={() => { setHovered(false); }}
-                onPressIn={() => { setPressed(!disabled); }}
-                onPressOut={() => { setPressed(false); }}
-                onPress={!disabled && onPress ? onPress : undefined}
+                onHoverIn={() => { setIsHovered(!isDisabled); }}
+                onHoverOut={() => { setIsHovered(false); }}
+                onPressIn={() => { setIsPressed(!isDisabled); }}
+                onPressOut={() => { setIsPressed(false); }}
+                onPress={!isDisabled && onPress ? onPress : undefined}
             >
                 {children}
             </AnimatedPressable>

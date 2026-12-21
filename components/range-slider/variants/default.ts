@@ -27,7 +27,7 @@ const RangeSlider__Track: ViewStyle = function (viewProps)
         borderRadius: 8,
         marginVertical: 7,
         backgroundColor: Color.Mineshaft,
-        cursor: rangeSliderContext.props.disabled ? CursorType.Default : CursorType.Pointer
+        cursor: rangeSliderContext.props.isDisabled ? CursorType.Default : CursorType.Pointer
     };
 };
 
@@ -93,7 +93,7 @@ const RangeSlider__Knob: ViewStyle = function (viewProps)
 
     return {
         ...ViewVariant.Default(viewProps),
-        display: rangeSliderContext.props.disabled ? "none" : "flex",
+        display: rangeSliderContext.props.isDisabled ? "none" : "flex",
         position: "absolute",
         width: 30,
         height: 30,

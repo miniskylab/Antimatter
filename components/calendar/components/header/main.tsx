@@ -28,19 +28,19 @@ export function Component({
                 <Button
                     style={computedStyle.BackwardNavigator}
                     icon={DefaultIconSet.ChevronLeft}
-                    disabled={!onPrevPress}
+                    isDisabled={!onPrevPress}
                     onPress={onPrevPress}
                 />
                 <Button
                     style={computedStyle.Headline}
                     label={headline}
-                    disabled={!onHeadlinePress}
+                    isDisabled={!onHeadlinePress}
                     onPress={onHeadlinePress}
                 />
                 <Button
                     style={computedStyle.ForwardNavigator}
                     icon={DefaultIconSet.ChevronRight}
-                    disabled={!onNextPress}
+                    isDisabled={!onNextPress}
                     onPress={onNextPress}
                 />
             </View>

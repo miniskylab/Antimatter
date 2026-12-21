@@ -15,9 +15,9 @@ const Button__Root: PressableStyle = function (pressableProps, pressableState)
     return {
         ...inheritedStyle,
         borderColor: Color.Red,
-        backgroundColor: pressableState.pressed
+        backgroundColor: pressableState.isPressed
             ? Color.Red
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? Color.Red__a10
                 : Color.Transparent
     };
@@ -32,9 +32,9 @@ const Button__Icon: IconStyle = function (iconProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Red
     };
@@ -49,9 +49,9 @@ const Button__Label: TextStyle = function (textProps)
 
     return {
         ...inheritedStyle,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Red
     };

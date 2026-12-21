@@ -129,21 +129,21 @@ export function DataTable({
                     style={computedStyle.Button1}
                     icon={button1.icon}
                     label={button1.label}
-                    disabled={!button1.onPress}
+                    isDisabled={!button1.onPress}
                     onPress={button1.onPress}
                 />
                 <Button
                     style={computedStyle.Button2}
                     icon={button2.icon}
                     label={button2.label}
-                    disabled={!button2.onPress}
+                    isDisabled={!button2.onPress}
                     onPress={button2.onPress}
                 />
                 <Button
                     style={computedStyle.Button3}
                     icon={button3.icon}
                     label={button3.label}
-                    disabled={!button3.onPress}
+                    isDisabled={!button3.onPress}
                     onPress={button3.onPress}
                 />
             </View>

@@ -37,7 +37,7 @@ export function NavMenu({
                                 style={computedStyle.Link}
                                 icon={menuItem.icon}
                                 label={menuItem.label}
-                                disabled={menuItem.url === selectedUrl}
+                                isDisabled={menuItem.url === selectedUrl}
                                 onPress={() => { onMenuItemPress?.(menuItem.url); }}
                             />
                         ))}

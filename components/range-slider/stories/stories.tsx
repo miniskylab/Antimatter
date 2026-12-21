@@ -32,7 +32,7 @@ export const Playground: Story = {
         minValue: Sb.number(),
         maxValue: Sb.number(),
         value: Sb.number(),
-        disabled: Sb.boolean(),
+        isDisabled: Sb.boolean(),
         knobIcon: Sb.enumDropdown(DefaultIconSet),
         pipsSettings: Sb.locked,
         onChange: Sb.locked
@@ -42,7 +42,7 @@ export const Playground: Story = {
         minValue: 10000,
         maxValue: 1000000,
         value: 550000,
-        disabled: false,
+        isDisabled: false,
         knobIcon: DefaultIconSet.Circle,
         pipsSettings: {
             step: 10000,
@@ -97,6 +97,6 @@ export const ProgressBar: Story = {
         minValue: 0,
         maxValue: 100,
         value: 50,
-        disabled: true
+        isDisabled: true
     }
 };

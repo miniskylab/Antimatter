@@ -26,18 +26,18 @@ export default {
 
         const busySettings: BusySettings = {
             selectedTransaction: {...args.selectedTransaction, isShowingProgressStripes: true},
-            addNewTransactionButton: {...args.addNewTransactionButton, disabled: true},
-            saveTransactionButton: {...args.saveTransactionButton, disabled: true},
-            deleteTransactionButton: {...args.deleteTransactionButton, disabled: true},
-            cancelButton: {...args.cancelButton, disabled: true},
-            customButton: {...args.customButton, disabled: true}
+            addNewTransactionButton: {...args.addNewTransactionButton, isDisabled: true},
+            saveTransactionButton: {...args.saveTransactionButton, isDisabled: true},
+            deleteTransactionButton: {...args.deleteTransactionButton, isDisabled: true},
+            cancelButton: {...args.cancelButton, isDisabled: true},
+            customButton: {...args.customButton, isDisabled: true}
         };
         const unbusySettings: UnbusySettings = {
-            addNewTransactionButton: {...args.addNewTransactionButton, disabled: false},
-            saveTransactionButton: {...args.saveTransactionButton, disabled: false},
-            deleteTransactionButton: {...args.deleteTransactionButton, disabled: false},
-            cancelButton: {...args.cancelButton, disabled: false},
-            customButton: {...args.customButton, disabled: false}
+            addNewTransactionButton: {...args.addNewTransactionButton, isDisabled: false},
+            saveTransactionButton: {...args.saveTransactionButton, isDisabled: false},
+            deleteTransactionButton: {...args.deleteTransactionButton, isDisabled: false},
+            cancelButton: {...args.cancelButton, isDisabled: false},
+            customButton: {...args.customButton, isDisabled: false}
         };
 
         const [, setArgs] = useArgs<TransactionTableProps>();

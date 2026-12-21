@@ -25,14 +25,14 @@ export function Component({
             <View style={computedStyle.Root}>
                 <Button
                     style={computedStyle.Button}
-                    disabled={!onTodayButtonPress}
+                    isDisabled={!onTodayButtonPress}
                     icon={DefaultIconSet.Flag}
                     label={"Today"}
                     onPress={onTodayButtonPress}
                 />
                 <Button
                     style={computedStyle.Button}
-                    disabled={!onSelectionButtonPress}
+                    isDisabled={!onSelectionButtonPress}
                     icon={DefaultIconSet.Location}
                     label={"Selection"}
                     onPress={onSelectionButtonPress}

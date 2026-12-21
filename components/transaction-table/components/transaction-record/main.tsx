@@ -60,7 +60,7 @@ export const Component = forwardRef(function Component(
 
     return (
         <TransactionRecordContext.Provider value={context}>
-            <Pressable ref={rootContainerRef} style={computedStyle.Root} onPress={onPress} disabled={isToBeDeleted}>
+            <Pressable ref={rootContainerRef} style={computedStyle.Root} onPress={onPress} isDisabled={isToBeDeleted}>
                 {isShowingProgressStripes && (<ProgressStripes style={computedStyle.ProgressStripes} msAnimationDuration={500}/>)}
                 <Icon style={computedStyle.Icon} name={getIcon()} pointerEvents={"none"}/>
                 <View style={computedStyle.NameAndTagContainer}>

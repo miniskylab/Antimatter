@@ -21,7 +21,7 @@ export function DownloadButton({
     label = EMPTY_STRING,
     icon,
     fileName,
-    disabled = false
+    isDisabled = false
 }: DownloadButtonProps): JSX.Element
 {
     if (!isEnvironment("Web"))
@@ -30,12 +30,12 @@ export function DownloadButton({
     }
 
     const props: AllPropertiesMustPresent<DownloadButtonProps> = {
-        style, href, label, icon, fileName, disabled
+        style, href, label, icon, fileName, isDisabled
     };
 
     const [state, setState] = useState<DownloadButtonState>({
         blobURL: href,
-        disabled: true
+        isDisabled: true
     });
 
     const context = useComponentContext<DownloadButtonContext>({props, state});
@@ -47,7 +47,7 @@ export function DownloadButton({
     {
         (async function ()
         {
-            if (state.disabled)
+            if (state.isDisabled)
             {
                 const response = await fetch(href);
                 const blobURL = URL.createObjectURL(await response.blob());
@@ -55,7 +55,7 @@ export function DownloadButton({
                 setState(prevState => ({
                     ...prevState,
                     blobURL,
-                    disabled: false
+                    isDisabled: false
                 }));
             }
         })();
@@ -67,7 +67,7 @@ export function DownloadButton({
                 style={computedStyle}
                 label={label}
                 icon={icon}
-                disabled={disabled || state.disabled}
+                isDisabled={isDisabled || state.isDisabled}
                 onPress={() => { triggerDownload(state.blobURL, fileName ?? EMPTY_STRING); }}
             />
         </DownloadButtonContext.Provider>

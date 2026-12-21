@@ -18,7 +18,7 @@ export const Playground: Story = {
         label: Sb.text(),
         icon: Sb.enumDropdown(DefaultIconSet),
         fileName: Sb.text(),
-        disabled: Sb.boolean(),
+        isDisabled: Sb.boolean(),
         href: Sb.locked
     },
     args: {
@@ -27,7 +27,7 @@ export const Playground: Story = {
         label: "Download",
         icon: DefaultIconSet.Download,
         fileName: "dummy-file",
-        disabled: false
+        isDisabled: false
     },
     render: args => <DownloadButtonWithValidation {...args} key={Sb.useNewKeyIfAnyOfTheseChanges([args.style])}/>
 };

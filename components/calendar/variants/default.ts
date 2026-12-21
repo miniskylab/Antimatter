@@ -45,7 +45,7 @@ const Calendar__Header__Headline__Root: PressableStyle = function (pressableProp
         paddingBottom: 0,
         borderWidth: 0,
         backgroundColor: Color.Transparent,
-        ...pressableProps.disabled && {
+        ...pressableProps.isDisabled && {
             opacity: 1,
             cursor: CursorType.Default
         }
@@ -63,9 +63,9 @@ const Calendar__Header__Headline__Label: TextStyle = function (textProps)
         ...inheritedStyle,
         fontSize: 16,
         fontWeight: "bold",
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Neutral
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Gainsboro
     };
@@ -94,12 +94,12 @@ const Calendar__Header__BackwardNavigator__Root: PressableStyle = function (pres
         borderWidth: 3,
         borderStyle: "solid",
         userSelect: "none",
-        ...pressableState.pressed
+        ...pressableState.isPressed
             ? {
                 borderColor: Color.Blue,
                 backgroundColor: Color.Blue
             }
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? {
                     borderColor: Color.Blue,
                     backgroundColor: Color.Blue__a10
@@ -122,9 +122,9 @@ const Calendar__Header__BackwardNavigator__Icon: IconStyle = function (iconProps
         ...inheritedStyle,
         paddingRight: 2,
         fontSize: 16,
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : Color.Neutral
     };
@@ -246,11 +246,11 @@ const Calendar__DateView__DateContainer: PressableStyle = function (pressablePro
                 ? Color.White__a10
                 : Color.Neutral
             : Color.Transparent,
-        ...pressableState.hovered && {
+        ...pressableState.isHovered && {
             borderColor: Color.Blue,
             backgroundColor: Color.Blue__a10
         },
-        ...pressableState.pressed && {
+        ...pressableState.isPressed && {
             borderColor: Color.Blue,
             backgroundColor: Color.Blue
         },
@@ -274,10 +274,10 @@ const Calendar__DateView__DateNumber: TextStyle = function (textProps)
     return {
         ...TextVariant.Default(textProps),
         fontSize: 12,
-        fontWeight: pressableContext.state.pressed || isSelectedDate ? "bold" : "normal",
-        color: pressableContext.state.pressed || isSelectedDate
+        fontWeight: pressableContext.state.isPressed || isSelectedDate ? "bold" : "normal",
+        color: pressableContext.state.isPressed || isSelectedDate
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : dateContext.isExtraneous
                     ? Color.White__a10
@@ -303,10 +303,10 @@ const Calendar__DateView__TodayText: TextStyle = function (textProps)
         marginTop: 3,
         marginBottom: -2,
         fontSize: 10,
-        fontWeight: pressableContext.state.pressed || isSelectedDate ? "bold" : "normal",
-        color: pressableContext.state.pressed || isSelectedDate
+        fontWeight: pressableContext.state.isPressed || isSelectedDate ? "bold" : "normal",
+        color: pressableContext.state.isPressed || isSelectedDate
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : dateContext.isExtraneous
                     ? Color.White__a10
@@ -364,11 +364,11 @@ const Calendar__MonthView__GridCell__Root: PressableStyle = function (pressableP
         ...isSelectedMonth && {
             borderColor: Color.Neutral
         },
-        ...pressableState.hovered && {
+        ...pressableState.isHovered && {
             borderColor: Color.Blue,
             backgroundColor: Color.Blue__a10
         },
-        ...pressableState.pressed && {
+        ...pressableState.isPressed && {
             borderColor: Color.Blue,
             backgroundColor: Color.Blue
         }
@@ -398,9 +398,9 @@ const Calendar__MonthView__GridCell__Label: TextStyle = function (textProps)
         paddingHorizontal: 0,
         fontSize: 14,
         fontWeight: isSelectedMonth ? "bold" : "normal",
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : monthContext.isExtraneous
                     ? Color.White__a10
@@ -463,11 +463,11 @@ const Calendar__YearView__GridCell__Root: PressableStyle = function (pressablePr
         ...isSelectedYear && {
             borderColor: Color.Neutral
         },
-        ...pressableState.hovered && {
+        ...pressableState.isHovered && {
             borderColor: Color.Blue,
             backgroundColor: Color.Blue__a10
         },
-        ...pressableState.pressed && {
+        ...pressableState.isPressed && {
             borderColor: Color.Blue,
             backgroundColor: Color.Blue
         }
@@ -497,9 +497,9 @@ const Calendar__YearView__GridCell__Label: TextStyle = function (textProps)
         paddingHorizontal: 0,
         fontSize: 14,
         fontWeight: isSelectedYear ? "bold" : "normal",
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Ambient
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.White
                 : yearContext.isExtraneous
                     ? Color.White__a10
@@ -565,9 +565,9 @@ const Calendar__Control__Button__Icon: IconStyle = function (iconProps)
         height: 12,
         fontSize: 12,
         fontWeight: "bold",
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.Gainsboro
                 : Color.Neutral
     };
@@ -586,9 +586,9 @@ const Calendar__Control__Button__Label: TextStyle = function (textProps)
         marginLeft: 5,
         fontSize: 12,
         fontWeight: "bold",
-        color: pressableContext.state.pressed
+        color: pressableContext.state.isPressed
             ? Color.Gray
-            : pressableContext.state.hovered
+            : pressableContext.state.isHovered
                 ? Color.Gainsboro
                 : Color.Neutral
     };

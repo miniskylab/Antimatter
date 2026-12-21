@@ -12,12 +12,12 @@ const Button__Root: PressableStyle = function (pressableProps, pressableState)
 
     return {
         ...inheritedStyle,
-        ...pressableState.pressed
+        ...pressableState.isPressed
             ? {
                 borderColor: Color.Green__b10,
                 backgroundColor: Color.Green__b10
             }
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? {
                     borderColor: Color.Green__w25,
                     backgroundColor: Color.Green__w25

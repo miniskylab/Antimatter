@@ -22,11 +22,11 @@ export function NavButton({
     openIn = Target.SameWindowOrTab,
     label = EMPTY_STRING,
     icon,
-    disabled = false
+    isDisabled = false
 }: NavButtonProps): JSX.Element
 {
     const props: AllPropertiesMustPresent<NavButtonProps> = {
-        style, destination, openIn, label, icon, disabled
+        style, destination, openIn, label, icon, isDisabled
     };
 
     const navigationContext = useContext(NavigationContext);
@@ -47,7 +47,7 @@ export function NavButton({
                 label={label}
                 icon={icon}
                 onPress={onPress}
-                disabled={disabled}
+                isDisabled={isDisabled}
             />
         </NavButtonContext.Provider>
     );

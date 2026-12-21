@@ -35,10 +35,10 @@ const DropdownMenu__SelectedItemContainer: PressableStyle = function (pressableP
         paddingHorizontal: 12,
         borderWidth: 1,
         borderStyle: "solid",
-        borderColor: !dropdownMenuContext.props.isOpen && pressableState.hovered
+        borderColor: !dropdownMenuContext.props.isOpen && pressableState.isHovered
             ? Color.Blue
             : Color.Transparent,
-        backgroundColor: !dropdownMenuContext.props.isOpen && pressableState.hovered
+        backgroundColor: !dropdownMenuContext.props.isOpen && pressableState.isHovered
             ? Color.Blue__a10
             : Color.Mineshaft
     };
@@ -70,7 +70,7 @@ const DropdownMenu__Placeholder: TextStyle = function (textProps)
         lineHeight: 18,
         paddingRight: 15,
         fontSize: 14,
-        color: !dropdownMenuContext.props.isOpen && pressableContext.state.hovered
+        color: !dropdownMenuContext.props.isOpen && pressableContext.state.isHovered
             ? Color.White
             : Color.Gray__a65
     };
@@ -91,7 +91,7 @@ const DropdownMenu__Caret: ViewStyle = function (viewProps)
         borderWidth: 5,
         borderStyle: "solid",
         borderColor: Color.Transparent,
-        borderTopColor: !dropdownMenuContext.props.isOpen && pressableContext.state.hovered
+        borderTopColor: !dropdownMenuContext.props.isOpen && pressableContext.state.isHovered
             ? Color.White
             : Color.Neutral
     };
@@ -138,12 +138,12 @@ const DropdownMenu__MenuItem__Root: PressableStyle = function (pressableProps, p
         height: 30,
         paddingTop: 0,
         paddingBottom: 0,
-        backgroundColor: menuItem?.status === MenuItemStatus.Selected || pressableState.pressed
+        backgroundColor: menuItem?.status === MenuItemStatus.Selected || pressableState.isPressed
             ? Color.Blue
-            : pressableState.hovered
+            : pressableState.isHovered
                 ? Color.Blue__a10
                 : Color.Transparent,
-        borderColor: menuItem?.status === MenuItemStatus.Selected || pressableState.hovered
+        borderColor: menuItem?.status === MenuItemStatus.Selected || pressableState.isHovered
             ? Color.Blue
             : Color.Transparent
     };
@@ -167,9 +167,9 @@ const DropdownMenu__MenuItem__Icon: IconStyle = function (iconProps)
         fontSize: 16,
         color: menuItem?.status === MenuItemStatus.Selected
             ? Color.Ambient
-            : pressableContext.state.pressed
+            : pressableContext.state.isPressed
                 ? Color.Ambient
-                : pressableContext.state.hovered
+                : pressableContext.state.isHovered
                     ? Color.White
                     : Color.Neutral
     };
@@ -194,9 +194,9 @@ const DropdownMenu__MenuItem__Label: TextStyle = function (textProps)
         paddingRight: 20,
         color: menuItem?.status === MenuItemStatus.Selected
             ? Color.Ambient
-            : pressableContext.state.pressed
+            : pressableContext.state.isPressed
                 ? Color.Ambient
-                : pressableContext.state.hovered
+                : pressableContext.state.isHovered
                     ? Color.White
                     : Color.Neutral
     };
